@@ -72,16 +72,16 @@
     ]},
     {"name": "Volam Harsha Vardhan", "born": "--01-20", "partner": {"name": "Volam Ramya", "born": "--10-01"}, "married": "2016-11-19"}
   ]},
-  {"name": "Vemullapally Geetha", "born": "--08-06", "partner": {"name": "Vemullapally Sudhakar", "born": "--08-19"}, "married": "1981-02-22", "children": [
-    {"name": "Vemullapally Vamshi", "born": "--07-29", "partner": {"name": "Vemullapally Suma Latha", "born": "--12-14"}, "married": "2012-12-22", "children": [
-      {"name": "Vemullapally Ananya", "born": "--11-14"},
-      {"name": "Vemullapally Sahasra", "born": "--12-14"}
+  {"name": "Vemulapally Geetha", "born": "--08-06", "partner": {"name": "Vemulapally Sudhakar", "born": "--08-19"}, "married": "1981-02-22", "children": [
+    {"name": "Vemulapally Vamsi Krishna", "born": "--07-29", "partner": {"name": "Vemulapally Suma Latha", "born": "--12-14"}, "married": "2012-12-22", "children": [
+      {"name": "Vemulapally Sri Ananya", "born": "--11-14"},
+      {"name": "Vemulapally Sahasra", "born": "--12-14"}
     ]},
     {"name": "Akkishetty Harika", "born": "--10-06", "partner": {"name": "Akkishetty Praveen", "born": "--08-22"}, "married": "2009-03-05", "children": [
       {"name": "Akkishetty Vyshnavi", "born": "--06-15"}
     ]},
-    {"name": "Vemullapally Sai Krishna", "born": "--03-20", "partner": {"name": "Vemullapally Sri Valli", "born": "--10-28"}, "married": "2019-12-04", "children": [
-      {"name": "Vemullapally Shreyansh", "born": "--05-09"}
+    {"name": "Vemulapally Sai Krishna", "born": "--03-20", "partner": {"name": "Vemulapally Sri Valli", "born": "--10-28"}, "married": "2019-12-04", "children": [
+      {"name": "Vemulapally Shreyansh", "born": "--05-09"}
     ]}
   ]}
 ]}
