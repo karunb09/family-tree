@@ -50,6 +50,7 @@
       {"name": "Yada Havilah", "born": "--10-29"}
     ]}
   ]},
+  {"name": "Veeranna", "born": "1957-05-14", "died": 2020},
   {"name": "Ega Satyavathi", "born": "--11-01", "partner": {"name": "Ega Babu", "born": "--02-08"}, "married": "1975-06-05", "children": [
     {"name": "Ega Sridhar", "born": "--07-10", "partner": {"name": "Radhika", "born": "--11-11"}, "married": "2001-11-17", "children": [
       {"name": "Ega Pavithra", "born": "--06-17"},
@@ -82,7 +83,6 @@
     {"name": "Vemullapally Sai Krishna", "born": "--03-20", "partner": {"name": "Vemullapally Sri Valli", "born": "--10-28"}, "married": "2019-12-04", "children": [
       {"name": "Vemullapally Shreyansh", "born": "--05-09"}
     ]}
-  ]},
-  {"name": "Veeranna", "born": 1972, "died": 2020}
+  ]}
 ]}
 }
