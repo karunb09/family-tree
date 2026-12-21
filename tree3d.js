@@ -92,20 +92,21 @@ export function mount(host, onTag) {
     };
     if (first) {
       const kids = p => p.children || [], ends = p => kids(p).reduce((n, c) => n + ends(c), 0) || 1, deep = p => 1 + Math.max(0, ...kids(p).map(deep));
-      const all = ends(first), D = Math.max(1, deep(first) - 1), out = Math.max(kids(first).length > 1 ? 3.1 : 1.2, all * 1.32 / 6.28), stem = 1.9, last = .35 + .4;
+      const all = ends(first), D = Math.max(1, deep(first) - 1), stem = 2.2, last = .35 + .4;
+      const roomy = Math.max(1, all * 1.6 / 6.28 / (D > 1 ? 4.2 : 2.3)), ring = d => (D > 1 ? 2 + (d - 1) * 2.2 : 2.3) * roomy;   // how far out each generation sits
       const total = p => kids(p).reduce((n, c) => n + total(c), 1), thin = Math.min(1, 45 / total(first)); let turn = 0; high = stem; wide = 1.6;
       const top = [0, stem, 0]; tube([[0, -.05, 0], [.1, stem * .4, .04], [-.08, stem * .7, 0], top], .36, .23, 0, .2, 16, 12);
       for (let i = 0; i < 6; i++) { const a = i * 1.05 + r() * .4, l = .75 + r() * .45, c = Math.cos(a), s = Math.sin(a); tube([[c * .12, .5, s * .12], [c * .32, .12, s * .32], [c * l * .7, .05, s * l * .7], [c * l, -.05, s * l]], .17, .03, 0, .05, 8, 7); }
       nodes.push({p: first, parent: null, at: [0, stem * .42, 0], a: null, c: null});
       const grow = (p, parent, from, a0, a1, d, hue, dir) => {
-        const a = (a0 + a1) / 2, end = !kids(p).length, lift = end && d > 1 && turn++ % 2, rad = out * d / D * (lift ? .7 : 1) * (D === 1 ? .8 : 1), y = stem + (d === 1 ? .8 : .95 + (d - 1) * .95) + (lift ? 1.25 : 0) + (r() - .5) * .25;
+        const a = (a0 + a1) / 2, end = !kids(p).length, lift = end && (d > 1 || D === 1) && turn++ % 2, rad = ring(d) * (lift ? .74 : 1), y = stem + (d === 1 ? D > 1 ? .75 : 1.3 : .75 + (d - 1) * 1.45) + (lift ? 1.55 : 0) + (r() - .5) * .25;
         const at = [Math.cos(a) * rad, y, Math.sin(a) * rad], go = [Math.cos(a), 0, Math.sin(a)], len = Math.hypot(...add(at, from, -1)), r0 = d === 1 ? .19 : .1 / (d - 1) ** .5, t0 = .2 + (d - 1) / D * last, t1 = .2 + d / D * last;
         const b1 = add(from, dir || [go[0] * .3, 1, go[2] * .3], len * .38), b2 = add(add(at, go, -len * .3), [0, 1, 0], lift ? -len * .28 : -.05);
         tube([from, b1, b2, at], r0, r0 * .5, t0, t1, 14, 8);
         for (let i = 0; i < (end ? 5 : 3); i++) { const q = norm([go[0] * .5 + r() - .5, .2 + r() * .7, go[2] * .5 + r() - .5]), e = add(at, q, .4 + r() * .25); tube([at, add(at, q, .15), add(e, [0, .08, 0]), e], r0 * .32, .008, t1, t1 + .05, 4, 5); }
-        clump(add(at, [0, .12, 0]), Math.round((end ? 210 : 90) * thin), end ? .64 : .42, LEAF[hue], t1 - .05);
+        clump(add(at, [0, .12, 0]), Math.round((end ? 200 : 36) * thin), end ? .68 : .34, LEAF[hue], t1 - .05);
         nodes.push({p, parent, d, at: add(at, [0, end ? .15 : -.12, 0]), a, c: hue}); high = Math.max(high, y + .7); wide = Math.max(wide, rad + .75);
-        let k = a0; for (const c of kids(p)) { const w = (a1 - a0) * ends(c) / ends(p); grow(c, p, at, k, k + w, d + 1, hue, add(go, [0, .5, 0])); k += w; }
+        const gap = (a1 - a0) * (d === 1 ? .13 : .06); let k = a0 + gap; for (const c of kids(p)) { const w = (a1 - a0 - gap * 2) * ends(c) / ends(p); grow(c, p, at, k, k + w, d + 1, hue, add(go, [0, .5, 0])); k += w; }
       };
       let k = -Math.PI / 2; kids(first).forEach((c, i) => { const w = Math.PI * 2 * ends(c) / all; grow(c, first, [0, stem - .05 - (i % 3) * .14, 0], k, k + w, 1, i % LEAF.length, null); k += w; });
       const n = kids(first).length; if (n) for (let i = 0; i < 70; i++) { const a = r() * 6.28, d = .8 + Math.sqrt(r()) * wide * 1.05; leaf([Math.cos(a) * d, .03, Math.sin(a) * d], .16 + r() * .1, LEAF[i % n % LEAF.length].map(v => v * .85), .75, true); }
@@ -159,18 +160,19 @@ export function mount(host, onTag) {
     for (const n of nodes) {
       const [x, y, z] = n.at, w = M[3] * x + M[7] * y + M[11] * z + M[15]; n.w = w;
       n.x = ((M[0] * x + M[4] * y + M[8] * z + M[12]) / w + 1) / 2 * W; n.y = (1 - (M[1] * x + M[5] * y + M[9] * z + M[13]) / w) / 2 * H;
-      n.rank = (hits && hits.has(n.p) || n.p === chosen ? -100 : 0) + (n.parent ? n.d === 1 && n.w < Math.hypot(...eye) ? -20 : 0 : -50) + w;
+      n.rank = (hits && hits.has(n.p) || n.p === chosen ? -100 : 0) + (n.parent ? n.d === 1 ? -20 : 0 : -50) + w;
     }
     const front = Math.hypot(...eye) || 1;
     for (const n of [...nodes].sort((a, b) => a.rank - b.rank)) {
-      const hw = n.tw / 2 + 3, hh = n.th / 2 + 3, x = n.x, y = n.y;
+      const hw = n.tw / 2 + 5, hh = n.th / 2 + 5, x = n.x, step = n.th + 11, free = y => !put.some(o => Math.abs(o.x - x) < o.hw + hw && Math.abs(o.y - y) < o.hh + hh);
+      let y = n.y; if (n.d === 1 && !free(y)) { const k = [1, -1, 2, -2, 3].find(k => free(y + k * -step * .6)); if (k) y += k * -step * .6; }     // the trunk's own children always get a place
       let show = grown > .75 && w0(n) && x > hw && x < W - hw && y > hh && y < H - hh && (!hits || hits.has(n.p)); if (n.p === chosen && grown > .75) show = true;
-      if (show) for (const o of put) if (Math.abs(o.x - x) < o.hw + hw && Math.abs(o.y - y) < o.hh + hh) { show = false; break; }
+      if (show && !free(y)) show = false;
       if (show) put.push({x, y, hw, hh});
       n.tag.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`; n.tag.classList.toggle('on', show);
       n.tag.style.zIndex = 1000 - Math.round(n.w * 10);
     }
-    function w0(n) { return n.w < front + wide * .45 || !n.parent || hits; }     // tags on the far side stay out of the way
+    function w0(n) { return n.w < front + wide * .45 || !n.parent || n.d === 1 || hits || nodes.length < 15; }     // tags on the far side stay out of the way
   }
   function lookAt(p, close) {
     const n = nodes.find(q => q.p === p); if (!n) return;
@@ -199,8 +201,9 @@ export function mount(host, onTag) {
   dark.addEventListener('change', kick); new ResizeObserver(fitSize).observe(host);
 
   return {
-    update(first, tagFor) {
-      build(first); chosen = nodes.some(n => n.p === chosen) ? chosen : null;
+    update(first, tagFor, fresh) {
+      build(first); if (fresh) { born = 0; chosen = null; spin = 0; to.z = 1; to.y = 0; to.e = .27; cam.z = 1.25; }          // a different branch grows in from the trunk
+      chosen = nodes.some(n => n.p === chosen) ? chosen : null;
       tags.replaceChildren(...nodes.map(n => { n.tag = tagFor(n.p, n.parent); n.tag.classList.add('tag'); if (n.c != null) n.tag.style.setProperty('--c', `var(--t${n.c + 1})`);
         n.tag.addEventListener('focus', () => { if (n.tag.matches(':focus-visible') && !n.tag.classList.contains('on')) lookAt(n.p); }); return n.tag; }));
       for (const n of nodes) { n.tw = n.tag.offsetWidth; n.th = n.tag.offsetHeight; }

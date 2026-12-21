@@ -8,7 +8,7 @@ window.Tree = {
   draw,
   focus: p => { if (scene && view === '3d') return scene.lookAt(p, true); for (const b of document.querySelectorAll('main .couple')) if (b.person === p) { b.focus({preventScroll: true}); b.scrollIntoView({block: 'nearest'}); } },
 };
-let scene = null, view = 'chart';
+let scene = null, view = 'chart', branch = null, drawn = null;      // branch: the person whose family is open, or null for everyone
 
 // A date of birth can be partial: "1947", "1947-03", "1947-03-14", or "--03-14" when the year is not known.
 function birth(v) {
@@ -23,11 +23,11 @@ function person(p, own) {
   return e;
 }
 function couple(p, parent, tag) {
-  const box = make(Tree.onPick || tag ? 'button' : 'div', tag ? '' : 'couple');
+  const box = make('button', tag ? '' : 'couple');
   box.append(person(p, true));
   if (p.partner) box.append(person(typeof p.partner === 'string' ? {name: p.partner} : p.partner));
   box.person = p;
-  if (Tree.onPick || tag) { box.type = 'button'; box.addEventListener('click', () => Tree.onPick ? Tree.onPick(p, parent) : scene.lookAt(p, true)); }
+  box.type = 'button'; box.addEventListener('click', () => Tree.onPick ? Tree.onPick(p, parent) : open(p));
   return box;
 }
 function item(p, parent) {
@@ -40,17 +40,38 @@ const deep = p => 1 + Math.max(0, ...(p.children || []).map(deep));
 const everyone = p => p ? [p, ...(p.children || []).flatMap(everyone)] : [];
 const names = p => [p.name, p.partner && (p.partner.name || p.partner)].filter(Boolean);
 
+// ---------- opening one branch: only that person and the family below them ----------
+const lineTo = (p, from = Tree.data.first) => { if (!from) return []; if (from === p) return [from]; for (const c of from.children || []) { const l = lineTo(p, c); if (l.length) return [from, ...l]; } return []; };
+const steps = p => { const l = p ? lineTo(p) : []; return l.slice(1).map((c, i) => l[i].children.indexOf(c)); };
+function open(p, keep) {                       // someone without children opens their parents' branch and is pointed out there
+  const line = lineTo(p), alone = !(p.children || []).length, to = alone ? line.at(-2) || p : p, next = to === Tree.data.first ? null : to;
+  if (next !== branch) { branch = next; if (!keep) history.pushState({steps: steps(branch)}, ''); draw(); if (view !== '3d') scrollTo(0, 0); }
+  if (alone || to === Tree.data.first) Tree.focus(p);
+}
+addEventListener('popstate', e => {              // the browser's Back button closes the branch again
+  if (!Tree.data || Tree.onPick) return; let p = Tree.data.first; const s = e.state && e.state.steps || [];
+  for (const i of s) p = p && (p.children || [])[i]; branch = s.length && p ? p : null; draw();
+});
+function trail() {
+  const line = branch ? lineTo(branch) : []; $('path').hidden = !branch; if (!branch) return $('path').replaceChildren();
+  const step = (label, p) => { const b = make('button', '', label); b.type = 'button'; b.addEventListener('click', () => open(p)); return b; };
+  $('path').replaceChildren(step('Show everyone', line[0]), ...line.slice(1).flatMap(p => [make('span', '', '/'), p === branch ? make('strong', '', p.name) : step(p.name, p)]));
+}
+
 function draw() {
-  const {title, first} = Tree.data, kids = first && first.children || [];
+  if (Tree.onPick || branch && !lineTo(branch).length) branch = null;                  // editing always shows everyone
+  document.body.classList.toggle('editing', !!Tree.onPick);
+  const {title} = Tree.data, first = branch || Tree.data.first, kids = first && first.children || [];
   $('title').textContent = document.title = title || 'Family tree';
   $('first').replaceChildren(...first ? [couple(first, null)] : []);
   $('branches').style.setProperty('--n', kids.length || 1);
   $('branches').replaceChildren(...kids.map((k, i) => {
     const li = item(k, first); li.classList.add('branch'); li.style.setProperty('--c', `var(--t${i % 6 + 1})`); return li;
   }));
-  if (view === '3d') scene.update(first, (p, parent) => couple(p, parent, true));
+  if (view === '3d') scene.update(first, (p, parent) => couple(p, parent, true), drawn && drawn !== first && !Tree.onPick); drawn = first;
   const n = everyone(first).flatMap(names).length, g = first ? deep(first) : 0;
-  $('count').textContent = n ? `${n} ${n === 1 ? 'person' : 'people'} across ${g} ${g === 1 ? 'generation' : 'generations'}` : 'No one here yet';
+  trail();
+  $('count').textContent = n ? `${n} ${n === 1 ? 'person' : 'people'} ${branch ? 'in this branch, ' : ''}across ${g} ${g === 1 ? 'generation' : 'generations'}` : 'No one here yet';
   threads(); find(); today();
 }
 
@@ -74,6 +95,7 @@ new ResizeObserver(() => Tree.data && threads()).observe(document.querySelector(
 
 function find() {
   const q = $('find').value.trim().toLowerCase(), hits = new Set(); let n = 0;
+  if (q && branch) { branch = null; return draw(); }                     // searching looks through everyone
   document.body.classList.toggle('finding', !!q);
   for (const p of document.querySelectorAll('main .p')) { const hit = !!q && p.firstChild.data.toLowerCase().includes(q); p.classList.toggle('hit', hit); n += hit; if (hit) hits.add(p.parentNode.person); }
   if (scene) scene.find(q ? hits : null);
@@ -103,7 +125,7 @@ function today() {
   const rows = (title, list, say) => {
     if (!list.length) return; const ul = make('ul');
     ul.append(...list.map(o => { const b = make('button', '', ''), li = make('li'); b.type = 'button'; b.append(make('strong', '', o.who), make('span', '', say(o)));
-      b.addEventListener('click', () => { if (innerWidth <= 900) side(false); Tree.focus(o.p); }); li.append(b); return li; }));
+      b.addEventListener('click', () => { if (innerWidth <= 900) side(false); $('find').value = ''; Tree.onPick ? Tree.focus(o.p) : open(o.p); }); li.append(b); return li; }));
     out.push(make('h3', '', title), ul);
   };
   const date = o => o.when.toLocaleDateString(undefined, {weekday: 'short', month: 'short', day: 'numeric'}), soon = o => o.away === 1 ? 'Tomorrow' : date(o);
@@ -116,7 +138,7 @@ function today() {
 }
 function side(open) {
   $('day').hidden = !open; document.body.classList.toggle('side', open); $('daybtn').setAttribute('aria-expanded', open);
-  history.replaceState(null, '', open ? '#today' : location.pathname); (open ? $('dayclose') : $('daybtn')).focus({preventScroll: true});
+  history.replaceState(history.state, '', open ? '#today' : location.pathname); (open ? $('dayclose') : $('daybtn')).focus({preventScroll: true});
 }
 $('daybtn').addEventListener('click', () => side($('day').hidden));
 $('daynote').addEventListener('click', () => side(true));
