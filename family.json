@@ -7,14 +7,14 @@
       {"name": "Bourishetty Karun", "born": "--10-19"},
       {"name": "Bourishetty Varun", "born": "--09-29"}
     ]},
-    {"name": "Madhavi Latha", "born": "--06-03", "partner": {"name": "Murali Krishna", "born": "--12-20"}, "married": "1984-04-14", "children": [
-      {"name": "Prashanthi", "born": "--11-02", "partner": {"name": "Shravan Kumar", "born": "--02-17"}, "married": "2008-08-06", "children": [
-        {"name": "Isaac", "born": "--05-06"},
-        {"name": "Shresta Sharon", "born": "--09-15"}
+    {"name": "Aitha Madhavi Latha", "born": "--06-03", "partner": {"name": "Aitha Murali Krishna", "born": "--12-20"}, "married": "1984-04-14", "children": [
+      {"name": "Chidurala Prashanthi", "born": "--11-02", "partner": {"name": "Chidurala Shravan Kumar", "born": "--02-17"}, "married": "2008-08-06", "children": [
+        {"name": "Chidurala Isaac", "born": "--05-06"},
+        {"name": "Chidurala Shresta Sharon", "born": "--09-15"}
       ]},
-      {"name": "Prabhu Kiran", "born": "--04-19", "partner": {"name": "Sandhya", "born": "--12-06"}, "married": "2011-12-05", "children": [
-        {"name": "Nathan Shane", "born": "--04-21"},
-        {"name": "Jason Rohan", "born": "--09-18"}
+      {"name": "Aitha Prabhu Kiran", "born": "--04-19", "partner": {"name": "Aitha Sandhya", "born": "--12-06"}, "married": "2011-12-05", "children": [
+        {"name": "Aitha Nathan Shane", "born": "--04-21"},
+        {"name": "Aitha Jason Rohan", "born": "--09-18"}
       ]}
     ]},
     {"name": "Manju", "born": "--12-04", "partner": {"name": "Srinivas", "born": "--02-16"}, "married": "1987-06-10", "children": [
@@ -29,7 +29,7 @@
       {"name": "Bavirishetty Jaykumar", "born": "--11-16"}
     ]}
   ]},
-  {"name": "Vanamala", "partner": "Yada Lakshmi Narayana", "children": [
+  {"name": "Yada Vanamala", "born": "--10-15", "partner": {"name": "Yada Lakshmi Narayana", "born": "--04-28"}, "married": "1966-03-09", "children": [
     {"name": "Yada Nagesh", "born": "--09-18", "partner": {"name": "Yada Madhavi", "born": "--11-07"}, "married": "1995-11-11", "children": [
       {"name": "Yada Anvitha", "born": "--01-09"},
       {"name": "Yada Abhinav", "born": "--03-19"}
@@ -38,12 +38,17 @@
       {"name": "Yada Sathvik", "born": "--11-20"},
       {"name": "Yada Daniel Saketh", "born": "--07-10"}
     ]},
-    {"name": "Latha", "partner": "Shiva"},
+    {"name": "Latha", "born": "--03-18", "partner": {"name": "Shiva", "born": "--04-19"}, "married": "1999-06-30", "children": [
+      {"name": "Vishnu", "born": "--07-01"},
+      {"name": "Akshay", "born": "--12-14"}
+    ]},
     {"name": "Allanki Vani", "born": "--06-13", "partner": {"name": "Allanki Raghunath", "born": "--01-07"}, "married": "1995-11-10", "children": [
       {"name": "Rahul Allanki", "born": "--04-22"},
       {"name": "Rohan Allanki", "born": "--01-25"}
     ]},
-    {"name": "Vasu", "partner": "Vasantha"}
+    {"name": "Yada Vasu", "born": "--04-27", "partner": {"name": "Yada Vasantha", "born": "--06-07"}, "married": "2007-11-15", "children": [
+      {"name": "Yada Havilah", "born": "--10-29"}
+    ]}
   ]},
   {"name": "Ega Satyavathi", "born": "--11-01", "partner": {"name": "Ega Babu", "born": "--02-08"}, "married": "1975-06-05", "children": [
     {"name": "Ega Sridhar", "born": "--07-10", "partner": {"name": "Radhika", "born": "--11-11"}, "married": "2001-11-17", "children": [
@@ -66,16 +71,16 @@
     ]},
     {"name": "Volam Harsha Vardhan", "born": "--01-20", "partner": {"name": "Volam Ramya", "born": "--10-01"}, "married": "2016-11-19"}
   ]},
-  {"name": "Geetha", "born": "--08-06", "partner": {"name": "Sudhakar", "born": "--08-19"}, "married": "1981-02-22", "children": [
-    {"name": "Vamshi", "born": "--07-29", "partner": {"name": "Suma Latha", "born": "--12-14"}, "children": [
-      {"name": "Ananya", "born": "--11-14"},
-      {"name": "Sahasra", "born": "--12-14"}
+  {"name": "Vemullapally Geetha", "born": "--08-06", "partner": {"name": "Vemullapally Sudhakar", "born": "--08-19"}, "married": "1981-02-22", "children": [
+    {"name": "Vemullapally Vamshi", "born": "--07-29", "partner": {"name": "Vemullapally Suma Latha", "born": "--12-14"}, "married": "2012-12-22", "children": [
+      {"name": "Vemullapally Ananya", "born": "--11-14"},
+      {"name": "Vemullapally Sahasra", "born": "--12-14"}
     ]},
     {"name": "Harika", "born": "--10-06", "partner": {"name": "Praveen", "born": "--08-22"}, "married": "2009-03-05", "children": [
       {"name": "Vyshnavi", "born": "--06-15"}
     ]},
-    {"name": "Sai Krishna", "born": "--03-20", "partner": {"name": "Sri Valli", "born": "--10-28"}, "married": "2019-12-04", "children": [
-      {"name": "Shreyansh", "born": "--05-09"}
+    {"name": "Vemullapally Sai Krishna", "born": "--03-20", "partner": {"name": "Vemullapally Sri Valli", "born": "--10-28"}, "married": "2019-12-04", "children": [
+      {"name": "Vemullapally Shreyansh", "born": "--05-09"}
     ]}
   ]},
   {"name": "Veeranna", "born": 1972, "died": 2020}

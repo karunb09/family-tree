@@ -9,8 +9,8 @@
 <meta name="color-scheme" content="light dark">
 <title>Family tree</title>
 <link rel="icon" href="data:,">
-<link rel="modulepreload" href="tree3d.js?v=d975bddb">
-<script src="tree.js?v=d975bddb" defer></script>
+<link rel="modulepreload" href="tree3d.js?v=8bc03b8d">
+<script src="tree.js?v=8bc03b8d" defer></script>
 <style>
 :root{
   --ground:#f1f5f6;--ink:#14282e;--soft:#51666d;--field:#fff;--edge:#8a9ca2;--bad:#b32443;
@@ -94,7 +94,7 @@ li li>ul{margin-left:-16px}
 .tag:hover{background:var(--ground)}
 .tag:not([style*="--c"]){background:var(--ink);color:var(--ground)}.tag:not([style*="--c"]) small{color:inherit;opacity:.8}
 .tag .p{overflow:hidden;text-overflow:ellipsis;text-decoration:none!important;opacity:1!important}
-.tag .p small{font-size:13px}
+.tag .p small{font-size:13px}.p i{font-style:normal}
 .tags svg{position:absolute;inset:0;width:100%;height:100%}.tags path{stroke-width:2}
 .brief .tag[style*="--c"] .p:not(.own){display:none}
 #hint{position:absolute;z-index:1;left:0;right:0;bottom:14px;margin:0;padding:0 20px;text-align:center;font-size:15px;color:var(--soft);pointer-events:none;transition:opacity .4s}
@@ -137,7 +137,7 @@ a{color:inherit}
 @media (max-width:700px){
   header{padding:18px 16px 0}main{padding:24px 20px 48px}#bar{padding:10px 16px}
   #tools{width:100%}#search{flex:1 1 100%}#search label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#found{right:12px;top:11px}
-  .tag{font-size:14px;line-height:17px;padding:4px 8px 5px}
+  .tag{font-size:14px;line-height:17px;padding:4px 8px 5px}.tag i{display:none}
 }
 @media print{:root{--ground:#fff}.three{display:block;height:auto}.three main{display:block}#scene,#tools,#bar,#day{display:none!important}.side{padding:0}*,::before,::after{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>

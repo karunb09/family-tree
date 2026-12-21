@@ -20,7 +20,7 @@ function birth(v) {
 function person(p, own) {
   const e = make('span', own ? 'p own' : 'p', p.name || 'No name');
   const b = p.died && !branch ? (/^\d{4}/.exec(p.born || '') || [''])[0] : birth(p.born), years = p.died ? `${b || '?'}${/ /.test(b) ? ' – ' : '–'}${p.died}` : b && branch ? `born ${b}` : '';      // birth dates show only inside an opened branch, not on the whole tree
-  if (years) e.append(' ', make('small', '', years));
+  if (years) { const s = make('small', '', years.replace(/^born /, '')); if (years.startsWith('born ')) s.prepend(make('i', '', 'born ')); e.append(' ', s); }
   return e;
 }
 function couple(p, parent, tag) {

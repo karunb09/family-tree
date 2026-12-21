@@ -160,7 +160,7 @@ export function mount(host, onTag) {
   }
 
   // ---------- name tags: nearest first, and any that would overlap wait until you turn the tree ----------
-  const SPOTS = []; for (let a = -168; a <= 168; a += 14) for (let b = -154; b <= 154; b += 11) SPOTS.push([a, b]); const cost = ([a, b]) => Math.hypot(a, b > 0 ? b * 2.5 : b); SPOTS.sort((p, q) => cost(p) - cost(q));
+  const SPOTS = []; for (let a = -168; a <= 168; a += 14) for (let b = -200; b <= 200; b += 5) SPOTS.push([a, b]); const cost = ([a, b]) => Math.hypot(a, b > 0 ? b * 2.5 : b); SPOTS.sort((p, q) => cost(p) - cost(q));
   const leads = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), brief = () => W < 600 && whole && nodes.length > 14;
   function measure() { tags.classList.toggle('brief', brief()); for (const n of nodes) { n.tw = n.tag.offsetWidth; n.th = n.tag.offsetHeight; } }
   function place() {
