@@ -121,7 +121,7 @@ export function mount(host, onTag) {
   // ---------- camera ----------
   const calm = matchMedia('(prefers-reduced-motion:reduce)'), dark = matchMedia('(prefers-color-scheme:dark)');
   const cam = {a: 1.1, e: .27, z: 1, y: 0}, to = {a: 1.1, e: .27, z: 1, y: 0};
-  let W = 1, H = 1, on = false, last = 0, born = 0, grown = 0, wind = 0, spin = 0, held = false, hits = null, chosen = null, sharp = Math.min(2, devicePixelRatio || 1), slow = 16, ticks = 0, eye = [0, 0, 1], M = null;
+  let W = 1, H = 1, on = false, last = 0, born = 0, grown = 0, wind = 0, spin = 0, held = false, hits = null, chosen = null, sharp = Math.min(2, devicePixelRatio || 1), slow = 16, ticks = 0, gliding = false, eye = [0, 0, 1], M = null;
   const kick = () => { if (!on) { on = true; ticks = 0; last = performance.now(); requestAnimationFrame(frame); } };
   function fitSize() {
     W = host.clientWidth; H = host.clientHeight; if (!W || !H) return;
@@ -136,11 +136,11 @@ export function mount(host, onTag) {
     const k = calm.matches ? 1 : 1 - Math.exp(-dt * (held ? 22 : 6)); let far = 0;
     for (const q of ['a', 'e', 'z', 'y']) { const d = to[q] - cam[q]; cam[q] += d * k; far += Math.abs(d); }
     wind = calm.matches ? 0 : held || far > .02 || grown < 1 ? Math.min(1, wind + dt * 3) : wind * Math.exp(-dt * 1.6);
-    paint(now / 1000); place();
-    if (grown < 1 || held || far > .0008 || Math.abs(spin) > .01 || wind > .02) requestAnimationFrame(frame); else on = false;
+    gliding = false; paint(now / 1000); place();
+    if (grown < 1 || held || far > .0008 || Math.abs(spin) > .01 || wind > .02 || gliding) requestAnimationFrame(frame); else on = false;
   }
   function paint(time) {
-    const f = 1 / Math.tan(.32), asp = W / H, mid = high * .5 + cam.y, dist = Math.max(high * .62 * f, wide * .9 * f / Math.max(asp, .6)) * cam.z + wide * .32;
+    const f = 1 / Math.tan(.32), asp = W / H, mid = high * .5 + cam.y, dist = Math.max(high * .62 * f, wide * (asp < 1 ? .66 : .9) * f / Math.max(asp, .6)) * cam.z + wide * .32;
     const ce = Math.cos(cam.e), back = [Math.cos(cam.a) * ce, Math.sin(cam.e), Math.sin(cam.a) * ce]; eye = add([0, mid, 0], back, dist);
     const x = norm(cross([0, 1, 0], back)), y = cross(back, x), n = .1, z = dist + size * 3;
     const view = new Float32Array([x[0], y[0], back[0], 0, x[1], y[1], back[1], 0, x[2], y[2], back[2], 0, -dot(x, eye), -dot(y, eye), -dot(back, eye), 1]);
@@ -155,6 +155,7 @@ export function mount(host, onTag) {
   }
 
   // ---------- name tags: nearest first, and any that would overlap wait until you turn the tree ----------
+  const SPOTS = []; for (let a = -168; a <= 168; a += 14) for (let b = -154; b <= 154; b += 11) SPOTS.push([a, b]); SPOTS.sort((p, q) => Math.hypot(...p) - Math.hypot(...q));
   function place() {
     const put = [];
     for (const n of nodes) {
@@ -164,12 +165,17 @@ export function mount(host, onTag) {
     }
     const front = Math.hypot(...eye) || 1;
     for (const n of [...nodes].sort((a, b) => a.rank - b.rank)) {
-      const hw = n.tw / 2 + 5, hh = n.th / 2 + 5, x = n.x, step = n.th + 11, free = y => !put.some(o => Math.abs(o.x - x) < o.hw + hw && Math.abs(o.y - y) < o.hh + hh);
-      let y = n.y; if (n.d === 1 && !free(y)) { const k = [1, -1, 2, -2, 3].find(k => free(y + k * -step * .6)); if (k) y += k * -step * .6; }     // the trunk's own children always get a place
+      const hw = n.tw / 2 + 5, hh = n.th / 2 + 5, free = (x, y) => !put.some(o => Math.abs(o.x - x) < o.hw + hw && Math.abs(o.y - y) < o.hh + hh);
+      let x = n.x, y = n.y;
+      if (n.d === 1 && !hits) {                      // the trunk's own children always get a place: the nearest free spot, on screen
+        const cx = Math.min(W - hw - 1, Math.max(hw + 1, x)), cy = Math.min(H - hh - 1, Math.max(hh + 1, y)), s = SPOTS.find(([a, b]) => cx + a > hw && cx + a < W - hw && cy + b > hh && cy + b < H - hh && free(cx + a, cy + b)) || [0, 0];
+        x = cx + s[0]; y = cy + s[1];
+      }
       let show = grown > .75 && w0(n) && x > hw && x < W - hw && y > hh && y < H - hh && (!hits || hits.has(n.p)); if (n.p === chosen && grown > .75) show = true;
-      if (show && !free(y)) show = false;
+      if (show && !free(x, y)) show = false;
       if (show) put.push({x, y, hw, hh});
-      n.tag.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`; n.tag.classList.toggle('on', show);
+      const ox = x - n.x, oy = y - n.y, k = calm.matches || !n.tag.classList.contains('on') ? 1 : .22; n.ox = (n.ox || 0) + (ox - (n.ox || 0)) * k; n.oy = (n.oy || 0) + (oy - (n.oy || 0)) * k; if (Math.abs(ox - n.ox) + Math.abs(oy - n.oy) > .6) gliding = true;
+      n.tag.style.transform = `translate(${(n.x + n.ox).toFixed(1)}px,${(n.y + n.oy).toFixed(1)}px) translate(-50%,-50%)`; n.tag.classList.toggle('on', show);
       n.tag.style.zIndex = 1000 - Math.round(n.w * 10);
     }
     function w0(n) { return n.w < front + wide * .45 || !n.parent || n.d === 1 || hits || nodes.length < 15; }     // tags on the far side stay out of the way
