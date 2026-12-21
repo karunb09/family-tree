@@ -11,7 +11,7 @@
     {"name": "Manju", "partner": "Srinivas"},
     {"name": "Ravi Kanth", "partner": "Pallavi"}
   ]},
-  {"name": "Vanamala", "children": [
+  {"name": "Vanamala", "partner": "Yada Lakshmi Narayana", "children": [
     {"name": "Yada Nagesh", "born": "--09-18", "partner": {"name": "Yada Madhavi", "born": "--11-07"}, "married": "1995-11-11", "children": [
       {"name": "Yada Anvitha", "born": "--01-09"},
       {"name": "Yada Abhinav", "born": "--03-19"}
@@ -24,11 +24,11 @@
     {"name": "Kumari", "partner": "Raghu"},
     {"name": "Vasu", "partner": "Vasantha"}
   ]},
-  {"name": "Satya Eega", "partner": "Babu Eega", "children": [
+  {"name": "Satya Ega", "partner": "Babu Ega", "children": [
     {"name": "Ega Sridhar", "born": "--07-10", "partner": {"name": "Radhika", "born": "--11-11"}, "married": "2001-11-17", "children": [
       {"name": "Ega Pavithra", "born": "--06-17"},
       {"name": "Ega Beulah", "born": "--08-10"},
-      {"name": "Ega Moses"}
+      {"name": "Ega Moses", "born": "--06-17"}
     ]},
     {"name": "Srinadh", "partner": "Keerthi"},
     {"name": "SriRam", "partner": "Chaitanya"}
