@@ -9,7 +9,10 @@
     ]},
     {"name": "Madhavi", "partner": "Murali"},
     {"name": "Manju", "partner": "Srinivas"},
-    {"name": "Ravi Kanth", "partner": "Pallavi"}
+    {"name": "Bavirishetty RaviKanth", "born": "--07-11", "partner": {"name": "Bavirishetty Pallavi", "born": "--12-05"}, "married": "1999-02-18", "children": [
+      {"name": "Bavirishetty Pramodh", "born": "--01-27"},
+      {"name": "Bavirishetty Jaykumar", "born": "--11-16"}
+    ]}
   ]},
   {"name": "Vanamala", "partner": "Yada Lakshmi Narayana", "children": [
     {"name": "Yada Nagesh", "born": "--09-18", "partner": {"name": "Yada Madhavi", "born": "--11-07"}, "married": "1995-11-11", "children": [
