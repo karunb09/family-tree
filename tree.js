@@ -69,7 +69,7 @@ function draw() {
   $('branches').replaceChildren(...kids.map((k, i) => {
     const li = item(k, first); li.classList.add('branch'); li.style.setProperty('--c', `var(--t${i % 6 + 1})`); return li;
   }));
-  if (view === '3d') scene.update(first, (p, parent) => couple(p, parent, true), drawn && drawn !== first && !Tree.onPick); drawn = first;
+  if (view === '3d') scene.update(first, (p, parent) => couple(p, parent, true), drawn && drawn !== first && !Tree.onPick, !branch); drawn = first;
   const n = everyone(first).flatMap(names).length, g = first ? deep(first) : 0;
   trail();
   $('count').textContent = n ? `${n} ${n === 1 ? 'person' : 'people'} ${branch ? 'in this branch, ' : ''}across ${g} ${g === 1 ? 'generation' : 'generations'}` : 'No one here yet';

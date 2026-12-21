@@ -68,7 +68,7 @@ export function mount(host, onTag) {
   attrs(leaves, leafBuf, 12, [['at', 3], ['rot', 3], ['tint', 3], ['more', 3]], 1);
   const floorV = gl.createVertexArray(); gl.bindVertexArray(floorV); attrs(floor, buffer([-1, -1, 1, -1, -1, 1, 1, 1]), 2, [['q', 2]]);
 
-  let nodes = [], nIdx = 0, nLeaf = 0, size = 5, high = 6, wide = 4;
+  let nodes = [], whole = true, nIdx = 0, nLeaf = 0, size = 5, high = 6, wide = 4;
 
   // ---------- growing the tree from the family ----------
   function build(first) {
@@ -145,7 +145,7 @@ export function mount(host, onTag) {
     on = false; if (sharp < FULL) { canvas.width = W * FULL; canvas.height = H * FULL; crisp = true; paint(now / 1000); }      // at rest the picture is always at full sharpness
   }
   function paint(time) {
-    const f = 1 / Math.tan(.32), asp = W / H, mid = high * .5 + cam.y, dist = Math.max(high * .56 * f + wide * .3, wide * Math.hypot(f / asp * (asp < 1 && nodes.length > 14 ? .8 : 1.02), 1)) * cam.z;
+    const f = 1 / Math.tan(.32), asp = W / H, mid = high * .5 + cam.y, dist = Math.max(high * .56 * f + wide * .3, wide * Math.hypot(f / asp * (asp < 1 && whole && nodes.length > 14 ? .8 : 1.02), 1)) * cam.z;
     const ce = Math.cos(cam.e), back = [Math.cos(cam.a) * ce, Math.sin(cam.e), Math.sin(cam.a) * ce]; eye = add([0, mid, 0], back, dist);
     const x = norm(cross([0, 1, 0], back)), y = cross(back, x), n = .1, z = dist + size * 3;
     const view = new Float32Array([x[0], y[0], back[0], 0, x[1], y[1], back[1], 0, x[2], y[2], back[2], 0, -dot(x, eye), -dot(y, eye), -dot(back, eye), 1]);
@@ -161,10 +161,10 @@ export function mount(host, onTag) {
 
   // ---------- name tags: nearest first, and any that would overlap wait until you turn the tree ----------
   const SPOTS = []; for (let a = -168; a <= 168; a += 14) for (let b = -154; b <= 154; b += 11) SPOTS.push([a, b]); const cost = ([a, b]) => Math.hypot(a, b > 0 ? b * 2.5 : b); SPOTS.sort((p, q) => cost(p) - cost(q));
-  const leads = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), brief = () => W < 600 && nodes.length > 14;
+  const leads = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), brief = () => W < 600 && whole && nodes.length > 14;
   function measure() { tags.classList.toggle('brief', brief()); for (const n of nodes) { n.tw = n.tag.offsetWidth; n.th = n.tag.offsetHeight; } }
   function place() {
-    const put = [], few = brief() && cam.z > .75 && !hits, small = nodes.length < 15; let lines = '';
+    const put = [], few = W < 600 && nodes.length > (whole ? 14 : 9) && cam.z > .75 && !hits, small = !whole || nodes.length < 15; let lines = '';
     for (const n of nodes) {
       const [x, y, z] = n.at, w = M[3] * x + M[7] * y + M[11] * z + M[15]; n.w = w;
       n.x = ((M[0] * x + M[4] * y + M[8] * z + M[12]) / w + 1) / 2 * W; n.y = (1 - (M[1] * x + M[5] * y + M[9] * z + M[13]) / w) / 2 * H;
@@ -187,7 +187,7 @@ export function mount(host, onTag) {
       if (show && n.parent && Math.hypot(n.ox, n.oy) > 14) { const c = `var(--t${n.c + 1})`; lines += `<path d="M${n.x.toFixed(1)} ${n.y.toFixed(1)}L${(n.x + n.ox).toFixed(1)} ${(n.y + n.oy).toFixed(1)}" style="stroke:${c}"/><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="4" style="fill:${c}"/>`; }
     }
     leads.innerHTML = lines;
-    function w0(n) { return n.w < front + wide * .45 || !n.parent || n.d === 1 || hits || nodes.length < 15; }     // tags on the far side stay out of the way
+    function w0(n) { return n.w < front + wide * .45 || !n.parent || n.d === 1 || hits || !whole || nodes.length < 15; }     // tags on the far side stay out of the way
   }
   function lookAt(p, close) {
     const n = nodes.find(q => q.p === p); if (!n) return;
@@ -216,8 +216,8 @@ export function mount(host, onTag) {
   dark.addEventListener('change', kick); new ResizeObserver(fitSize).observe(host);
 
   return {
-    update(first, tagFor, fresh) {
-      build(first); if (fresh) { born = 0; chosen = null; spin = 0; to.z = 1; to.y = 0; to.e = .27; cam.z = 1.25; }          // a different branch grows in from the trunk
+    update(first, tagFor, fresh, all) {
+      whole = all; build(first); if (fresh) { born = 0; chosen = null; spin = 0; to.z = 1; to.y = 0; to.e = .27; cam.z = 1.25; }          // a different branch grows in from the trunk
       chosen = nodes.some(n => n.p === chosen) ? chosen : null;
       tags.replaceChildren(leads, ...nodes.map(n => { n.tag = tagFor(n.p, n.parent); n.tag.classList.add('tag'); if (n.c != null) n.tag.style.setProperty('--c', `var(--t${n.c + 1})`);
         n.tag.addEventListener('focus', () => { if (n.tag.matches(':focus-visible') && !n.tag.classList.contains('on')) lookAt(n.p); }); return n.tag; }));
