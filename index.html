@@ -9,8 +9,8 @@
 <meta name="color-scheme" content="light dark">
 <title>Family tree</title>
 <link rel="icon" href="data:,">
-<link rel="modulepreload" href="tree3d.js?v=8bc03b8d">
-<script src="tree.js?v=8bc03b8d" defer></script>
+<link rel="modulepreload" href="tree3d.js?v=dfe0d117">
+<script src="tree.js?v=dfe0d117" defer></script>
 <style>
 :root{
   --ground:#f1f5f6;--ink:#14282e;--soft:#51666d;--field:#fff;--edge:#8a9ca2;--bad:#b32443;
@@ -52,6 +52,7 @@ ul{list-style:none;margin:0;padding:0}
 .p{display:block;overflow-wrap:anywhere}
 .p small{font-size:15px;font-weight:400;color:var(--soft);white-space:nowrap}
 .own{font-weight:700}
+.wed{display:block;font-size:15px;line-height:22px;font-weight:400;color:var(--soft)}
 .couple{position:relative;display:block;margin:0;padding:0;background:none;border:0;text-align:left}
 button.couple{cursor:pointer}
 .editing button.couple .p{text-decoration:underline dotted 1px var(--edge);text-underline-offset:4px}
@@ -95,13 +96,14 @@ li li>ul{margin-left:-16px}
 .tag:not([style*="--c"]){background:var(--ink);color:var(--ground)}.tag:not([style*="--c"]) small{color:inherit;opacity:.8}
 .tag .p{overflow:hidden;text-overflow:ellipsis;text-decoration:none!important;opacity:1!important}
 .tag .p small{font-size:13px}.p i{font-style:normal}
+.tag .wed{font-size:13px;line-height:17px}.tag:not([style*="--c"]) .wed{color:inherit;opacity:.8}
 .tags svg{position:absolute;inset:0;width:100%;height:100%}.tags path{stroke-width:2}
 .brief .tag[style*="--c"] .p:not(.own){display:none}
 #hint{position:absolute;z-index:1;left:0;right:0;bottom:14px;margin:0;padding:0 20px;text-align:center;font-size:15px;color:var(--soft);pointer-events:none;transition:opacity .4s}
 #hint.off{opacity:0}
 
 /* finding someone */
-.finding .p{opacity:.28}
+.finding .p,.finding .couple .wed{opacity:.28}
 .finding .p.hit{opacity:1;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--c,currentColor)}
 
 /* the Today panel, and the line under the title on days that have something */

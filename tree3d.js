@@ -164,7 +164,7 @@ export function mount(host, onTag) {
   const leads = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), brief = () => W < 600 && whole && nodes.length > 14;
   function measure() { tags.classList.toggle('brief', brief()); for (const n of nodes) { n.tw = n.tag.offsetWidth; n.th = n.tag.offsetHeight; } }
   function place() {
-    const put = [], few = W < 600 && nodes.length > (whole ? 14 : 9) && cam.z > .75 && !hits, small = !whole || nodes.length < 15; let lines = '';
+    const put = [], few = W < 600 && nodes.length > (whole ? 14 : 7) && cam.z > .75 && !hits, small = !whole || nodes.length < 15; let lines = '';
     for (const n of nodes) {
       const [x, y, z] = n.at, w = M[3] * x + M[7] * y + M[11] * z + M[15]; n.w = w;
       n.x = ((M[0] * x + M[4] * y + M[8] * z + M[12]) / w + 1) / 2 * W; n.y = (1 - (M[1] * x + M[5] * y + M[9] * z + M[13]) / w) / 2 * H;
@@ -172,7 +172,7 @@ export function mount(host, onTag) {
     }
     const front = Math.hypot(...eye) || 1;
     for (const n of [...nodes].sort((a, b) => a.rank - b.rank)) {
-      const hw = n.tw / 2 + 5, hh = n.th / 2 + 5, free = (x, y) => !put.some(o => Math.abs(o.x - x) < o.hw + hw && Math.abs(o.y - y) < o.hh + hh);
+      const gap = W < 600 ? 2 : 5, hw = n.tw / 2 + gap, hh = n.th / 2 + gap, free = (x, y) => !put.some(o => Math.abs(o.x - x) < o.hw + hw && Math.abs(o.y - y) < o.hh + hh);
       let x = n.x, y = n.y;
       if (n.parent && (n.d === 1 || small) && !hits) {      // the trunk's own children, and everyone in a small branch, always get a place: the nearest free spot, on screen
         const cx = Math.min(W - hw - 1, Math.max(hw + 1, x)), cy = Math.min(H - hh - 1, Math.max(hh + 1, y)), s = SPOTS.find(([a, b]) => cx + a > hw && cx + a < W - hw && cy + b > hh && cy + b < H - hh && free(cx + a, cy + b)) || [0, 0];

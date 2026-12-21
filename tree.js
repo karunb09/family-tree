@@ -27,6 +27,7 @@ function couple(p, parent, tag) {
   const box = make('button', tag ? '' : 'couple');
   box.append(person(p, true));
   if (p.partner) box.append(person(typeof p.partner === 'string' ? {name: p.partner} : p.partner));
+  if (branch && p.partner && p.married) box.append(make('span', 'wed', `Married ${birth(p.married)}`));      // like birth dates, only inside an opened branch
   box.person = p;
   box.type = 'button'; box.addEventListener('click', () => Tree.onPick ? Tree.onPick(p, parent) : open(p));
   return box;
