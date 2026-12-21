@@ -1,4 +1,5 @@
 // Loads family.json and shows it as a 3D tree (tree3d.js) or as a flat chart. Editing lives in edit.js and only loads when asked for.
+const VER = new URL(document.currentScript.src).search;      // the ?v= in index.html: change it there whenever a .js file changes, so nobody runs a mix of old and new
 const $ = id => document.getElementById(id);
 const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
@@ -152,7 +153,7 @@ $('search').addEventListener('submit', e => {
 });
 
 async function setView(v) {
-  if (v === '3d' && !scene) try { scene = (await import('./tree3d.js')).mount($('scene')); } catch (e) { console.warn(e); }
+  if (v === '3d' && !scene) try { scene = (await import('./tree3d.js' + VER)).mount($('scene')); } catch (e) { console.warn(e); }
   view = v === '3d' && scene ? '3d' : 'chart';
   document.body.classList.toggle('three', view === '3d'); $('scene').hidden = view !== '3d';
   $('v3d').setAttribute('aria-pressed', view === '3d'); $('vchart').setAttribute('aria-pressed', view !== '3d');
@@ -164,7 +165,7 @@ $('scene').addEventListener('pointerdown', () => $('hint').classList.add('off'))
 
 $('edit').addEventListener('click', async () => {
   $('edit').disabled = true;
-  try { (await import('./edit.js')).start(); }
+  try { (await import('./edit.js' + VER)).start(); }
   catch { $('count').textContent = "The editor didn't load. Check your connection and try again."; }
   $('edit').disabled = false;
 });
