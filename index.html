@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Terala Family tree</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Pixelify+Sans:wght@400..700&amp;display=swap">
+<style>
+/* VOICE: warm, heirloom, quietly delighted — a keepsake, not a database.
+   IDEA: a hand-tinted family-tree print from a family bible, but alive.
+   PICTURE: a real tree — trunk at the root ancestor, a branch grows for every child.
+   COLOUR and TYPE: white ground, bark brown, leaf green, one persimmon accent; Pixelify Sans for the title and names, Inter for everything else.
+   LAYOUT: one flat strip along the top (title, count | search, view, options); the tree is centred below; a card shows each person's details. View only. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10140f);--ink:light-dark(#1d1a16,#e9eee4);--mute:light-dark(#6b645b,#a3ab9c);--bark:light-dark(#5b4637,#4a3c32);--leaf:light-dark(#3f7d3a,#6fae5f);--leaf2:light-dark(#9cc48f,#355c2f);--sage:light-dark(#8a9a80,#5f6d58);--acc:light-dark(#c4452f,#f0846f);--hl:light-dark(#3f7fd0,#8fbdf5);--line:light-dark(#e7e2da,#2a3226);--soft:light-dark(#f6f3ee,#171d15);--ground:light-dark(#e6dccb,#232c1f);--barkhi:light-dark(#8a6e58,#6b5a4c);--sky:light-dark(#eef5ea,#141b12);--fol1:light-dark(#34502b,#18251a);--fol2:light-dark(#4d6c3b,#24361f);--fol3:light-dark(#7a9659,#3a5230);--barkdk:light-dark(#2f231b,#211912);--grass1:light-dark(#587e39,#1d2d19);--grass2:light-dark(#7d9757,#26381f);--grass3:light-dark(#36551f,#0f1a0c);--sky1:light-dark(#0a1f42,#030712);--sky2:light-dark(#2a5a90,#0b1830);--sky3:light-dark(#b4c8d4,#1c2a38);--treeline:light-dark(#6d8a7d,#0d1712);--fieldfar:light-dark(#9aac78,#1b281c);--fieldnear:light-dark(#4f7432,#121d10);--leafm:light-dark(#5e9b4f,#4b8a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;display:flex;flex-direction:column;height:100vh;height:100dvh}
+h1,h2{font-family:inherit;letter-spacing:-.015em}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+button:hover{border-color:var(--bark)}button:focus-visible,input:focus-visible,textarea:focus-visible,g[tabindex]:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.plank :focus-visible{outline-color:rgba(255,255,255,.9)!important}
+button.pri{background:var(--leaf);border-color:var(--leaf);color:light-dark(#fff,#0d1a0b)}button.pri:hover{filter:brightness(1.08)}
+button.warn{color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr);flex:1;min-height:520px;position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 46%,var(--sky3) 80%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#scene.three .hills{display:none}
+#flyers{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}#flyers.off{display:none}
+.flap{transform-box:fill-box;transform-origin:center;animation:flap .17s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleX(.28)}}
+.cloud{fill:#fff;opacity:.72}.night .cloud{fill:#9fb0c8;opacity:.05}.sunglow{fill:#fff6c9;opacity:.45}.sun{fill:#ffe48a}.moon{fill:#f3efd9}.star{fill:#fff}
+.hb{fill:var(--grass2)}.hf{fill:var(--grass1)}.ht{fill:none;stroke:var(--grass3);stroke-width:2;stroke-linecap:round}
+.drift{animation:drift linear infinite}@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.twinkle{animation:tw 3.5s ease-in-out infinite alternate}@keyframes tw{to{opacity:.25}}
+#stage{overflow:auto;position:relative;display:flex;z-index:1}
+#tree{display:block;margin:auto auto 0;flex:none}
+.br{fill:none;stroke:var(--bark);stroke-linecap:round}
+.hl{fill:none;stroke:var(--barkhi);stroke-linecap:round}
+.folA{fill:var(--fol1)}.folB{fill:var(--fol2)}.folC{fill:var(--fol3)}.bark{fill:url(#barkG)}.bkl{fill:none;stroke:var(--barkdk);stroke-width:1.2;stroke-linecap:round;opacity:.45}
+.hl{opacity:.35}
+.mound{fill:var(--grass2)}.mound2{fill:var(--grass1)}.tuft{fill:none;stroke:var(--grass3);stroke-width:2;stroke-linecap:round}.fl0{fill:#f6a5c0}.fl1{fill:#ffd65c}.fl2{fill:#fff}
+.lf{fill:var(--leaf)}
+.node{cursor:pointer}
+.node .card{fill:var(--bg);stroke:var(--line);stroke-width:1.5;filter:drop-shadow(0 3px 6px rgba(40,30,20,.14));transition:stroke .15s}
+.node:hover .card{stroke:var(--bark)}
+.node.sel .card{stroke:var(--hl);stroke-width:3}.node.hit .card{stroke:var(--hl);stroke-width:2.5;stroke-dasharray:6 5}
+.node .av{fill:var(--leaf)}.node.gone .av{fill:var(--sage)}
+.node .ini{fill:#fff;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.02em;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.node .nm{font:600 15px "Pixelify Sans",Inter,system-ui,sans-serif;fill:var(--ink)}
+.node .sub{font:12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.node text{pointer-events:none}
+.grow{stroke-dasharray:1;stroke-dashoffset:1;animation:grow 1.1s cubic-bezier(.3,.7,.3,1) forwards}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .5s .8s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes grow{to{stroke-dashoffset:0}}@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}#gl.drag{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:9px;min-height:44px;padding:5px 14px 5px 5px;border-radius:999px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);box-shadow:0 4px 14px rgba(30,25,15,.18);pointer-events:auto;cursor:pointer;text-align:left;max-width:200px;will-change:transform,opacity;transition:border-color .15s,opacity .5s}
+.tag:hover{border-color:var(--bark)}.tag.sel{border:3px solid var(--hl);padding:3px 12px 3px 3px}.tag.hit{border:2.5px dashed var(--hl)}
+.tag i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--leaf);color:#fff;font:600 12px/34px Inter,system-ui,sans-serif;text-align:center;font-style:normal}.tag.gone i{background:var(--sage)}
+.tag b{display:block;font:600 15px/1.2 "Pixelify Sans",Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag small{display:block;font-size:12px;line-height:1.2;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag span{min-width:0}.tag.new{opacity:0!important}
+.plank{position:absolute;top:16px;z-index:25000;color:#fff;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#bar{left:16px;right:16px;top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:8px 8px 8px 20px}
+.bar-l{display:flex;align-items:baseline;gap:14px;flex-wrap:nowrap;min-width:0;flex:1 1 200px;overflow:hidden}
+.bar-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){#bar{padding:8px 8px 8px 14px}.bar-l{flex-basis:100%}.bar-r{flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:6px}.plank .bar-r button{padding:0 12px}.plank .bar-r .seg button{padding:0 12px}.findbox{flex:1;min-width:0}.bar-r .findbox #find{width:100%}.bar-r.searching>:not(.findbox){display:none}}
+#title{margin:0;min-width:0;font:600 clamp(20px,2.2vw,24px)/1.2 "Pixelify Sans",Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#title{text-shadow:0 1px 2px rgba(0,0,0,.25)}
+#meta{font-size:14px;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#find{display:block;width:min(230px,60vw);height:40px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:0 38px 0 16px;font-size:16px;background:rgba(255,255,255,.08);color:#fff}
+#find::placeholder{color:rgba(255,255,255,.6)}#find::-webkit-search-cancel-button{display:none}
+.findbox{position:relative}.findbox[hidden]{display:none}
+.plank #findX{position:absolute;right:6px;top:8px;width:24px;height:24px;min-height:24px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);color:#fff}.plank #findX:hover{background:rgba(255,255,255,.32)}
+.plank button.icon[hidden]{display:none}.plank button.icon{flex:none;width:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:50%}
+.plank button.icon[aria-expanded=true]{background:#fff;color:#0d2140;border-color:#fff}
+.sg-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.plank button{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
+.plank button:hover{border-color:#fff;background:rgba(255,255,255,.14)}.plank button:disabled{opacity:.45}
+.plank .seg{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
+.plank .seg button{background:none;border:0}
+.plank .seg button[aria-pressed=true]{background:#fff;color:#0d2140}
+.opt{position:relative}
+.plank .menu{position:absolute;right:0;top:calc(100% + 8px);width:230px;padding:6px;border-radius:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 30px rgba(30,25,15,.25);text-align:left;z-index:2}
+.plank .menu[hidden]{display:none}
+.plank .menu .mi{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;border-radius:10px;background:none;color:var(--ink);padding:0 12px;font-weight:500}
+.plank .menu .mi:hover{background:var(--soft)}.plank .menu .mi{white-space:nowrap}.plank .menu .mi:focus-visible{outline:2px solid var(--hl)!important;outline-offset:-2px}.plank .menu .mi.arm,.plank .menu .mi.arm:hover{background:var(--acc);color:#fff}.plank .mi.warn{color:var(--acc)}.plank .mi[hidden]{display:none}
+.plank .tgl::after{content:"Off";font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.plank .tgl[aria-pressed=true]::after{content:"On";background:var(--leaf);color:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
+.seg button{min-height:38px;border:0;border-radius:999px;padding:0 16px;background:none}
+.seg button[aria-pressed=true]{background:var(--bark);color:var(--bg)}.seg button:disabled{opacity:.4}
+.tog[aria-pressed=true]{background:var(--bark);border-color:var(--bark);color:var(--bg)}
+#labels.compact .tag span{display:none}#labels.compact .tag{padding:4px;gap:0}#labels.compact .tag.sel{padding:2px}
+.tie line{stroke:var(--bg);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+#hc{position:absolute;left:0;top:0;z-index:30000;overflow:auto;overscroll-behavior:contain;width:290px;max-width:calc(100% - 16px);background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 36px rgba(30,25,15,.24);padding:16px 16px 14px;opacity:0;transition:opacity .15s;pointer-events:none}
+#hc.on{opacity:1;pointer-events:auto}#hc[hidden]{display:none}
+.hc-hd{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:12px}.hc-id{min-width:0;max-width:100%}
+.hc-av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--leaf);color:#fff;font:600 17px/56px Inter,system-ui,sans-serif;text-align:center}.hc-av.gone{background:var(--sage)}
+.hc-nm{font:600 21px/1.2 "Pixelify Sans",Inter,system-ui,sans-serif;overflow-wrap:anywhere}.hc-yr{font-size:14px;color:var(--mute)}
+#hc dl{display:block;margin:0 0 4px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}#hc dt{margin:12px 0 6px;font-size:12.5px;font-weight:500}#hc dt:first-child{margin-top:0}#hc dl[hidden]{display:none}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.hc-av.photo,.tag i.photo{background-size:cover;background-position:center;color:transparent}
+.pchip{display:inline-flex;align-items:center;min-height:32px;max-width:100%;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer}
+.pchip:hover{border-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 8%,var(--bg))}
+.pchip i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--leaf);color:#fff;font:600 10px/24px Inter,system-ui,sans-serif;font-style:normal;text-align:center}.pchip.gone i{background:var(--sage)}
+.pchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hc dt{color:var(--mute)}#hc dd{margin:0;overflow-wrap:anywhere}
+.hc-note{font-size:14px;line-height:1.5;color:var(--ink);margin:8px 0 0;padding:0;background:none;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.hc-note[hidden]{display:none}
+</style>
+<div class="main">
+<svg id="scene" aria-hidden="true"></svg>
+<section id="stage" aria-label="Family tree">
+  <svg id="tree" role="img" aria-label="Family tree drawing"></svg>
+  <svg id="flyers" aria-hidden="true"></svg>
+  <div id="labels" role="group" aria-label="People"></div>
+  <div id="hc" role="dialog" aria-label="Person details" hidden=""></div>
+  
+</section>
+  <div id="bar" class="plank">
+    <div class="bar-l"><h1 id="title"></h1><span id="meta"></span></div>
+    <div class="bar-r">
+      <div class="findbox" id="findWrap" hidden=""><input id="find" type="search" placeholder="Find a person" aria-label="Find a person" enterkeyhint="go"><button type="button" id="findX" aria-label="Close search" title="Close search"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+      <button id="findBtn" class="icon" aria-label="Find a person" aria-expanded="false" title="Find a person"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg></button>
+      <div class="seg" role="group" aria-label="View"><button data-v="3d" aria-pressed="true">3D</button><button data-v="flat" aria-pressed="false">Flat</button></div>
+      <div class="opt"><button id="menuBtn" aria-haspopup="true" aria-expanded="false">Options</button>
+        <div class="menu" id="menu" hidden="">
+          <button id="avBtn" class="mi tgl" aria-pressed="false">Avatars only</button>
+          <button id="recenter" class="mi">Recenter the view</button>
+        </div></div>
+    </div>
+  </div>
+<style>
+@media(max-width:600px){#hc{width:calc(100% - 16px)}}
+</style>
+</div>
+<script id="data" type="application/json">{"title":"Terala Family tree","sample":false,"people":[{"id":"a","name":"Terala Venkatayya","born":"1931","died":"2010","note":"","parent":null},{"id":"a2","name":"Mrs Venkatayya","born":"1929","died":"2005","note":"","spouse":"a"},{"id":"repfth2","name":"Swaradhyam Bourishetty","born":"","died":"","note":"","parent":"a"},{"id":"39ro21j","name":"Krishna Moorthy","born":"","died":"","note":"","spouse":"repfth2"},{"id":"sp4k9x1","name":"Siva Prasad","born":"","died":"","note":"","parent":"repfth2"},{"id":"vl7m2q8","name":"Vara Laxmi","born":"","died":"","note":"","spouse":"sp4k9x1"},{"id":"md3t6w5","name":"Madhavi","born":"","died":"","note":"","parent":"repfth2"},{"id":"mr8h1z4","name":"Murali","born":"","died":"","note":"","spouse":"md3t6w5"},{"id":"mj5c7y2","name":"Manju","born":"","died":"","note":"","parent":"repfth2"},{"id":"sr2n8b6","name":"Srinivas","born":"","died":"","note":"","spouse":"mj5c7y2"},{"id":"rk6f3v9","name":"Ravi Kanth","born":"","died":"","note":"","parent":"repfth2"},{"id":"pl1d5j7","name":"Pallavi","born":"","died":"","note":"","spouse":"rk6f3v9"},{"id":"xk0jhwk","name":"Vanamala","born":"","died":"","note":"","parent":"a"},{"id":"kr5w2e8","name":"Krishna","born":"","died":"","note":"","parent":"xk0jhwk"},{"id":"ky9p4t1","name":"Kalyani","born":"","died":"","note":"","spouse":"kr5w2e8"},{"id":"lt3g7n6","name":"Latha","born":"","died":"","note":"","parent":"xk0jhwk"},{"id":"sh8b1d4","name":"Shiva","born":"","died":"","note":"","spouse":"lt3g7n6"},{"id":"km6x9c2","name":"Kumari","born":"","died":"","note":"","parent":"xk0jhwk"},{"id":"rg4j5z7","name":"Raghu","born":"","died":"","note":"","spouse":"km6x9c2"},{"id":"vs2q8h3","name":"Vasu","born":"","died":"","note":"","parent":"xk0jhwk"},{"id":"vt7y1m5","name":"Vasantha","born":"","died":"","note":"","spouse":"vs2q8h3"},{"id":"baxnx3f","name":"Satya Eega","born":"","died":"","note":"","parent":"a"},{"id":"cn72n47","name":"Babu Eega","born":"","died":"","note":"","spouse":"baxnx3f"},{"id":"sd4r7k2","name":"Sridhar","born":"","died":"","note":"","parent":"baxnx3f"},{"id":"rd9m3x6","name":"Radhika","born":"","died":"","note":"","spouse":"sd4r7k2"},{"id":"sn1h8c5","name":"Srinadh","born":"","died":"","note":"","parent":"baxnx3f"},{"id":"kt6v2p9","name":"Keerthi","born":"","died":"","note":"","spouse":"sn1h8c5"},{"id":"sm3z5w8","name":"SriRam","born":"","died":"","note":"","parent":"baxnx3f"},{"id":"ch7b4q1","name":"Chaitanya","born":"","died":"","note":"","spouse":"sm3z5w8"},{"id":"upfvb7a","name":"Swaroopa Vollam","born":"","died":"","note":"","parent":"a"},{"id":"gr3ttfr","name":"Goverdhan","born":"","died":"","note":"","spouse":"upfvb7a"},{"id":"mh5n2j8","name":"Madhuri","born":"","died":"","note":"","parent":"upfvb7a"},{"id":"vj8c6t3","name":"Vijay","born":"","died":"","note":"","spouse":"mh5n2j8"},{"id":"hs1x9g4","name":"Harsha","born":"","died":"","note":"","parent":"upfvb7a"},{"id":"ry4k7w6","name":"Ramya","born":"","died":"","note":"","spouse":"hs1x9g4"},{"id":"lyy8zqq","name":"Geeta","born":"","died":"","note":"","parent":"a"},{"id":"x1kaow1","name":"Sudhakar","born":"","died":"","note":"","spouse":"lyy8zqq"},{"id":"vm2f8r5","name":"Vamsi","born":"","died":"","note":"","parent":"lyy8zqq"},{"id":"su6d3k9","name":"Suma","born":"","died":"","note":"","spouse":"vm2f8r5"},{"id":"hk9t4b7","name":"Harika","born":"","died":"","note":"","parent":"lyy8zqq"},{"id":"pv1w6m3","name":"Praveen","born":"","died":"","note":"","spouse":"hk9t4b7"},{"id":"ck5j2x8","name":"Chakri","born":"","died":"","note":"","parent":"lyy8zqq"},{"id":"vl3q9h6","name":"Valli","born":"","died":"","note":"","spouse":"ck5j2x8"}]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state;
+try { state = JSON.parse($('#data').textContent); } catch { state = {title:'My family tree', people:[]}; }
+let view = 1, T = null, mode3d = true, avatarsOnly = false, sel = null, fresh = null;
+const LS = 'family-tree-v1';
+
+const svg = $('#tree'), stage = $('#stage');
+const isTree = p => !p.spouse;
+const kids = id => state.people.filter(p => isTree(p) && p.parent === id);
+const byId = id => id == null ? undefined : state.people.find(p => p.id === id);
+const rootP = () => state.people.find(p => isTree(p) && p.parent == null);
+const partnerOf = id => state.people.find(p => p.spouse === id);
+const initials = n => { const w = (n || '').split(/\s+/).map(x => x.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean); return (w.length > 2 ? [w[0], w.at(-1)] : w).map(x => [...x][0].toUpperCase()).join('') || '?'; };
+const years = p => p.born || p.died ? `${p.born || '?'}–${p.died || ''}` : '';
+const nm = p => (p && p.name) || 'Unnamed';
+const photoOf = p => p && typeof p.photo === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.photo) ? p.photo : '';
+function paintAvatar(el, p) {     // a photo if there is one, else initials
+  const ph = photoOf(p); el.classList.toggle('photo', !!ph);
+  el.style.backgroundImage = ph ? `url("${ph}")` : ''; el.textContent = ph ? '' : initials(p && p.name);
+}
+const self = p => p.spouse ? byId(p.spouse) : p;                       // the person on the tree this card hangs from
+const parentsOf = p => { if (!p || p.spouse || p.parent == null) return []; return [byId(p.parent), partnerOf(p.parent)].filter(Boolean); };
+const childrenOf = p => kids(self(p).id);
+const siblingsOf = p => p.spouse || p.parent == null ? [] : kids(p.parent).filter(k => k.id !== p.id);
+const treeDepth = () => { const dep = p => p.parent == null ? 0 : 1 + dep(byId(p.parent)); const t = state.people.filter(isTree); return t.length ? 1 + Math.max(...t.map(dep)) : 0; };
+const metaLine = () => { const n = state.people.length, g = treeDepth(); return `${n} ${n === 1 ? 'person' : 'people'} · ${g} ${g === 1 ? 'generation' : 'generations'}`; };
+const hitQ = () => $('#find').value.trim().toLowerCase();
+
+function render() {
+  const root = rootP();
+  $('#title').textContent = state.title || '';
+  const use3d = !!(T && mode3d);
+  $('#scene').classList.toggle('three', use3d);
+  if (use3d) stage.style.paddingLeft = stage.style.paddingTop = '';
+  svg.style.display = use3d ? 'none' : ''; $('#recenter').hidden = !use3d;
+  $('#labels').style.display = use3d ? '' : 'none';
+  if (T) T.canvas.style.display = use3d ? '' : 'none';
+  if (!root) { svg.innerHTML = ''; svg.setAttribute('width', 0); $('#meta').textContent = 'No one yet'; if (use3d) { T.key = ''; build3D(); $('#labels').innerHTML = ''; } return; }
+  $('#meta').textContent = metaLine();
+  if (use3d) { render3D(); fresh = null; return; }
+
+  const box = stage.clientWidth, small = box < 600;
+  const AV = avatarsOnly, CW = AV ? 50 : small ? 150 : 178, CH = AV ? 50 : 54, GC = AV ? 12 : 14, GAP = AV ? 30 : small ? 16 : 22, SY = AV ? 120 : small ? 132 : 150, FW = AV ? 100 : CW, padX = 70, top = AV ? 90 : 80, bottom = 130;
+  const nodeW = p => partnerOf(p.id) ? CW * 2 + GC : CW, sw = {}, pos = {};
+  let maxD = 0;
+  const width = p => sw[p.id] = Math.max(nodeW(p), kids(p.id).reduce((a, k, i) => a + width(k) + (i ? GAP : 0), 0));
+  width(root);
+  (function place(p, left, d) {
+    maxD = Math.max(maxD, d); pos[p.id] = {x: left + sw[p.id] / 2, d};
+    const k = kids(p.id), tot = k.reduce((a, c, i) => a + sw[c.id] + (i ? GAP : 0), 0);
+    let x = left + (sw[p.id] - tot) / 2; for (const c of k) { place(c, x, d + 1); x += sw[c.id] + GAP; }
+  })(root, 0, 0);
+  // keep the tree clear of the sign in the top-left corner
+  const W = Math.max(sw[root.id] + padX * 2, 440), H = maxD * SY + CH + top + bottom;
+  const fit = padT => Math.max(.45, Math.min(AV ? 1.25 : 1, (box - 24) / W, (stage.clientHeight - padT - 16) / H));
+  const padTop = signBand(), scale = fit(padTop);   // the tree sits below the strip
+  stage.style.paddingLeft = ''; stage.style.paddingTop = padTop + 'px';
+  view = scale;
+  const base = top + CH / 2 + maxD * SY;
+  const offX = (W - (sw[root.id] + padX * 2)) / 2;          // centre trees narrower than the minimum width
+  const X = id => padX + offX + pos[id].x, Y = id => base - pos[id].d * SY;
+  const own = p => partnerOf(p.id) ? X(p.id) - (CW + GC) / 2 : X(p.id);   // centre of a person's own card
+  svg.setAttribute('width', Math.round(W * scale)); svg.setAttribute('height', Math.round(H * scale)); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const q = hitQ();
+  const rx = X(root.id), gy = H - 46, w0 = Math.min(38, 20 + maxD * 4);
+  const f1 = n => n.toFixed(1);
+  const bez = (a, b, c, d, t) => { const u = 1 - t; return [u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]]; };
+  const taper = (a, b, c, d, wa, wb) => {                 // a filled branch that narrows from wa to wb
+    const L = [], R = [], n = 22;
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, p = bez(a, b, c, d, t), p1 = bez(a, b, c, d, Math.max(0, t - .01)), p2 = bez(a, b, c, d, Math.min(1, t + .01));
+      const dx = p2[0] - p1[0], dy = p2[1] - p1[1], len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len, hw = (wa + (wb - wa) * t) / 2;
+      L.push(f1(p[0] + nx * hw) + ' ' + f1(p[1] + ny * hw)); R.push(f1(p[0] - nx * hw) + ' ' + f1(p[1] - ny * hw));
+    }
+    return `M${L.join('L')}L${R.reverse().join('L')}Z`;
+  };
+  // soft contact shadow where the tree meets the ground
+  const mr = Math.min(W / 2.1, 260);
+  let out = `<ellipse cx="${rx}" cy="${gy + 14}" rx="${mr}" ry="26" fill="url(#shadowG)"/>`;
+  out += `<path class="bark" d="${taper([rx - 4, gy + 4], [rx - 40, gy + 12], [rx - 64, gy + 16], [rx - 78, gy + 18], 14, 3)}"/><path class="bark" d="${taper([rx + 4, gy + 4], [rx + 40, gy + 10], [rx + 66, gy + 18], [rx + 84, gy + 16], 14, 3)}"/>`;
+  out += `<path class="bark" d="${taper([rx - 2, gy + 6], [rx - 14, gy + 16], [rx - 24, gy + 24], [rx - 36, gy + 28], 10, 2)}"/><path class="bark" d="${taper([rx + 2, gy + 6], [rx + 14, gy + 16], [rx + 26, gy + 22], [rx + 38, gy + 27], 10, 2)}"/>`;
+  // trunk: flared at the base, with bark lines
+  const tA = [rx, gy + 8], tB = [rx - 8, gy - (gy - base) * .35], tC = [rx + 6, base + (gy - base) * .3], tD = [rx, base];
+  out += `<path class="bark" d="${taper(tA, tB, tC, tD, w0 * 2.1, w0 * .95)}"/>`;
+  out += `<path class="bkl" d="M${rx - w0 * .25} ${gy - 4} C${rx - w0 * .4} ${gy - 40} ${rx - w0 * .1} ${base + 50} ${rx - w0 * .2} ${base + 10}M${rx + w0 * .22} ${gy - 10} C${rx + w0 * .32} ${gy - 50} ${rx + w0 * .12} ${base + 60} ${rx + w0 * .18} ${base + 18}"/>`;
+  out += `<path class="hl" stroke-width="${f1(w0 * .22)}" d="M${rx - w0 * .55} ${gy - 8} C${rx - w0 * .62} ${gy - 40} ${rx - w0 * .3} ${base + 40} ${rx - w0 * .35} ${base + 6}"/>`;
+  let br = '', fA = '', fB = '', fC = '', lf = '', cards = '', masks = '', blos = '';
+  for (const p of state.people) {
+    if (!isTree(p) || !pos[p.id]) continue;
+    const y = Y(p.id), pt = partnerOf(p.id), isNew = p.id === fresh, r = rnd('f' + p.id);
+    if (p.parent != null) {
+      const px = X(p.parent), py = Y(p.parent), cx = own(p), cy = y + CH / 2, d = pos[p.id].d;
+      const wa = Math.max(7, w0 * .95 - (d - 1) * 8), wb = Math.max(4, wa * .55);
+      const A = [px, py], B = [px, py - SY * .45], C = [cx, cy + SY * .4], D = [cx, cy];
+      const mid = `M${A[0]} ${A[1]}C${B[0]} ${B[1]} ${C[0]} ${C[1]} ${D[0]} ${D[1]}`, mid2 = `transform="translate(${f1(-wa * .18)} 0)"`;
+      let g = `<path class="bark" d="${taper(A, B, C, D, wa, wb)}"/><path class="hl" stroke-width="${f1(Math.max(1.5, wa * .16))}" d="${mid}" ${mid2}/>`;
+      if (isNew) { const mid3 = 'gm' + esc(p.id); masks += `<mask id="${mid3}" maskUnits="userSpaceOnUse"><path class="grow" pathLength="1" d="${mid}" stroke="#fff" fill="none" stroke-width="${wa * 2.4}" stroke-linecap="round"/></mask>`; g = `<g mask="url(#${mid3})">${g}</g>`; }
+      br += g;
+      const centres = pt ? [own(p), own(p) + CW + GC] : [own(p)], pop = isNew ? ' class="pop"' : '';
+      let a1 = '', b1 = '', c1 = '';
+      for (const x of centres) {
+        for (let i = 0; i < 10; i++) a1 += `<circle cx="${f1(x + (r() - .5) * FW * 1.25)}" cy="${f1(y - 2 + (r() - .5) * FW * .55)}" r="${f1(FW * (.17 + r() * .14))}"/>`;
+        for (let i = 0; i < 8; i++) b1 += `<circle cx="${f1(x - FW * .05 + (r() - .5) * FW * 1)}" cy="${f1(y - 18 + (r() - .5) * FW * .42)}" r="${f1(FW * (.13 + r() * .11))}"/>`;
+        for (let i = 0; i < 6; i++) c1 += `<circle cx="${f1(x - FW * .2 + (r() - .5) * FW * .7)}" cy="${f1(y - FW * .3 + (r() - .5) * 18)}" r="${f1(FW * (.06 + r() * .07))}"/>`;
+      }
+      let fl1 = '';
+      for (const x of centres) for (let i = 0; i < (AV ? 5 : 8); i++) fl1 += `<use href="#bl${i % 3}" x="${f1(x + (r() - .5) * FW * 1.2)}" y="${f1(y - 12 + (r() - .5) * FW * .6)}"/>`;
+      fA += `<g${pop}>${a1}</g>`; fB += `<g${pop}>${b1}</g>`; fC += `<g${pop}>${c1}</g>`; blos += `<g${pop}>${fl1}</g>`;
+    }
+    if (pt) cards += `<g class="tie"><line x1="${own(p) + CW / 2 - 2}" y1="${y}" x2="${own(p) + CW / 2 + GC + 2}" y2="${y}"/></g>`;
+    cards += card(p, own(p), y, q);
+    if (pt) cards += card(pt, own(p) + CW + GC, y, q);
+  }
+  function card(p, x, y, q) {
+    const L = x - CW / 2, sub = years(p), cls = ['node', p.spouse ? 'pt' : '', p.died ? 'gone' : '', p.id === sel ? 'sel' : '', q && nm(p).toLowerCase().includes(q) ? 'hit' : ''].join(' ');
+    const ph = photoOf(p), face = (cx, cy, rr) => ph
+      ? `<clipPath id="cp-${esc(p.id)}"><circle cx="${cx}" cy="${cy}" r="${rr}"/></clipPath><image href="${esc(ph)}" x="${cx - rr}" y="${cy - rr}" width="${rr * 2}" height="${rr * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${esc(p.id)})"/>`
+      : `<circle class="av" cx="${cx}" cy="${cy}" r="${rr}"/><text class="ini" x="${cx}" y="${cy}">${esc(initials(p.name))}</text>`;
+    if (AV) return `<g class="${cls}" data-id="${esc(p.id)}" data-x="${x}" data-y="${y}" tabindex="0" role="button" aria-label="${esc(nm(p))}"><g class="${p.id === fresh ? 'pop' : ''}">
+      <circle class="card" cx="${x}" cy="${y}" r="25"/>${face(x, y, 21)}</g></g>`;
+    return `<g class="${cls}" data-id="${esc(p.id)}" data-x="${x}" data-y="${y}" tabindex="0" role="button" aria-label="${esc(nm(p))}"><g class="${p.id === fresh ? 'pop' : ''}">
+      <rect class="card" x="${L}" y="${y - CH / 2}" width="${CW}" height="${CH}" rx="${CH / 2}"/>
+      ${face(L + 27, y, 19)}
+      <text class="nm" x="${L + 54}" y="${sub ? y - 1 : y + 5}">${esc(nm(p))}</text>
+      ${sub ? `<text class="sub" x="${L + 54}" y="${y + 15}">${esc(sub)}</text>` : ''}</g></g>`;
+  }
+  const petal = (c, k) => `<g id="bl${k}">${[0, 72, 144, 216, 288].map(a => `<circle cx="${(Math.cos(a * Math.PI / 180) * 2.3).toFixed(2)}" cy="${(Math.sin(a * Math.PI / 180) * 2.3).toFixed(2)}" r="2.1" fill="${c}"/>`).join('')}<circle r="1.3" fill="#e9b83c"/></g>`;
+  const defs = `<defs>${masks}${petal('#f6c6d4', 0)}${petal('#fbf8f0', 1)}${petal('#f3e2a0', 2)}
+    <radialGradient id="shadowG"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".6" stop-color="#000" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="barkG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--barkdk)"/><stop offset=".42" style="stop-color:var(--bark)"/><stop offset=".62" style="stop-color:var(--bark)"/><stop offset="1" style="stop-color:var(--barkdk)"/></linearGradient>
+    <filter id="leafy" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4" result="warp"/><feDisplacementMap in="SourceGraphic" in2="warp" scale="16" xChannelSelector="R" yChannelSelector="G" result="shape"/><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="9" result="fine"/><feColorMatrix in="fine" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.25" result="speck"/><feComposite in="speck" in2="shape" operator="in" result="specks"/><feFlood flood-color="#0c1408" flood-opacity=".22"/><feComposite in2="specks" operator="in" result="shade"/><feMerge><feMergeNode in="shape"/><feMergeNode in="shade"/></feMerge></filter>
+    <filter id="barky" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feTurbulence type="fractalNoise" baseFrequency=".9 .06" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2 1.1" result="a"/><feComposite in="a" in2="SourceGraphic" operator="in" result="t"/><feFlood flood-color="#1a120c" flood-opacity=".38"/><feComposite in2="t" operator="in" result="s"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s"/></feMerge></filter>
+  </defs>`;
+  out = defs + `<g filter="url(#barky)">${out}</g>` + `<g class="folA" filter="url(#leafy)">${fA}</g><g filter="url(#barky)">${br}</g><g class="folB" filter="url(#leafy)">${fB}</g><g class="folC" filter="url(#leafy)">${fC}</g><g class="blos">${blos}</g>` + cards;
+  svg.innerHTML = out;
+  const maxT = CW - 54 - 16;
+  svg.querySelectorAll('.nm,.sub').forEach(t => {
+    const full = t.textContent; let n = full.length;
+    try { while (n > 3 && t.getComputedTextLength() > maxT) t.textContent = full.slice(0, --n).trimEnd() + '…'; } catch {}
+  });
+  if (fresh) { const g = svg.querySelector(`[data-id="${fresh}"]`); g && scrollTo(g); }
+  fresh = null;
+}
+function scrollTo(g) {
+  const x = +g.dataset.x * view, y = +g.dataset.y * view, r = svg.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  stage.scrollTo({left: stage.scrollLeft + r.left - s.left + x - stage.clientWidth / 2, top: stage.scrollTop + r.top - s.top + y - stage.clientHeight / 2, behavior: 'smooth'});
+}
+
+function select(id) {
+  sel = id; render(); T && mode3d && focus3D(id);
+  hcPin = true; showCard(id, anchorFor(id), true);
+}
+svg.addEventListener('click', e => { const g = e.target.closest('.node'); if (g) select(g.dataset.id); });
+svg.addEventListener('keydown', e => { const g = e.target.closest('.node'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(g.dataset.id); setTimeout(() => svg.querySelector(`[data-id="${g.dataset.id}"]`)?.focus(), 0); } });
+document.fonts && document.fonts.ready.then(() => { render(); });
+const findBox = $('#find'), findBtn = $('#findBtn'), findWrap = $('#findWrap');
+let findIdx = -1;
+function setFind(open) {
+  findWrap.hidden = !open; findBtn.hidden = open; findBtn.setAttribute('aria-expanded', String(open)); $('.bar-r').classList.toggle('searching', open); findIdx = -1;
+  if (open) findBox.focus();
+  else if (findBox.value) { findBox.value = ''; }
+  render();
+}
+findBtn.addEventListener('click', () => setFind(findWrap.hidden));
+function goToMatch() {             // open the next person whose name matches, cycling through them
+  const q = hitQ(); if (!q) return findBox.focus();
+  const list = state.people.filter(p => nm(p).toLowerCase().includes(q)); if (!list.length) return;
+  findIdx = (findIdx + 1) % list.length; const id = list[findIdx].id;
+  select(id);
+  if (!(T && mode3d)) { const g = svg.querySelector(`.node[data-id="${CSS.escape(id)}"]`); if (g) scrollTo(g); }
+}
+$('#findX').addEventListener('click', () => { setFind(false); findBtn.focus(); });
+findBox.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); setFind(false); findBtn.focus(); } if (e.key === 'Enter') { e.preventDefault(); goToMatch(); } });
+findBox.addEventListener('blur', () => setTimeout(() => { if (!findBox.value && !findWrap.contains(document.activeElement)) setFind(false); }, 120));
+$('#find').addEventListener('input', () => { findIdx = -1; render(); if (T && mode3d) { const h = $('#labels .tag.hit'); h && focus3D(h.dataset.id); } else { const h = svg.querySelector('.node.hit'); h && scrollTo(h); } });
+const ro = new ResizeObserver(() => render()); ro.observe(stage);
+
+// ---------- 3D tree ----------
+const probe = document.createElement('i'); probe.style.display = 'none'; document.body.append(probe);
+const col = v => { probe.style.color = `var(${v})`; return new THREE.Color(getComputedStyle(probe).color); };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+function rnd(seed) { let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
+
+function init3D() {
+  if (!window.THREE) return null;
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({antialias: true, alpha: true}); } catch { return null; }
+  if (!renderer.getContext()) return null;
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const canvas = renderer.domElement; canvas.id = 'gl'; canvas.setAttribute('aria-hidden', 'true');
+  stage.insertBefore(canvas, $('#labels'));
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, 1, 8000);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x888888, .95); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, .85); sun.position.set(420, 900, 520); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006;
+  Object.assign(sun.shadow.camera, {left: -900, right: 900, top: 900, bottom: -900, near: 10, far: 3000});
+  scene.add(sun);
+  const group = new THREE.Group(); scene.add(group);
+  const t = {renderer, canvas, scene, camera, hemi, sun, group, nodes: {}, grow: [], key: '', sizeKey: '',
+    theta: .7, phi: 1.2, dist: 1200, target: new THREE.Vector3(0, 300, 0),
+    g: {theta: .7, phi: 1.2, dist: 1200, target: new THREE.Vector3(0, 300, 0)}, idle: 0, fit: 1200, fitY: 300};
+
+  // orbit controls: drag to turn, wheel or pinch to zoom
+  const pts = new Map(); let pinch = 0;
+  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); canvas.classList.add('drag'); t.idle = performance.now(); });
+  canvas.addEventListener('pointermove', e => {
+    const p = pts.get(e.pointerId); if (!p) return;
+    if (pts.size === 1) { t.g.theta -= (e.clientX - p.x) * .008; t.g.phi = Math.min(1.52, Math.max(.3, t.g.phi - (e.clientY - p.y) * .006)); }
+    p.x = e.clientX; p.y = e.clientY;
+    if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch) zoom(pinch / d); pinch = d; }
+    t.idle = performance.now();
+  });
+  const up = e => { pts.delete(e.pointerId); pinch = 0; if (!pts.size) canvas.classList.remove('drag'); };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(e.deltaY * .0012)); t.idle = performance.now(); }, {passive: false});
+  const zoom = f => { t.g.dist = Math.min(t.fit * 2.4, Math.max(t.fit * .25, t.g.dist * f)); };
+
+  const fitSize = () => { const w = stage.clientWidth, h = stage.clientHeight, band = signBand(); renderer.setSize(w, h, false); camera.aspect = w / Math.max(1, h); camera.setViewOffset(w, h, 0, -band / 2, w, h); camera.updateProjectionMatrix(); t.avail = {w, h: Math.max(200, h - band)}; };
+  const ro3 = new ResizeObserver(fitSize); ro3.observe(stage); fitSize();
+
+  const v = new THREE.Vector3();
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (document.hidden || !mode3d) return;
+    if (!reduce.matches && now - t.idle > 5000 && !pts.size && !hcId) t.g.theta += .0016;
+    const k = .12;
+    t.theta += (t.g.theta - t.theta) * k; t.phi += (t.g.phi - t.phi) * k; t.dist += (t.g.dist - t.dist) * k; t.target.lerp(t.g.target, k);
+    camera.position.set(t.target.x + t.dist * Math.sin(t.phi) * Math.sin(t.theta), t.target.y + t.dist * Math.cos(t.phi), t.target.z + t.dist * Math.sin(t.phi) * Math.cos(t.theta));
+    camera.lookAt(t.target);
+    if (scene.fog) { scene.fog.near = t.dist + (t.gR || 500) * 1.6; scene.fog.far = scene.fog.near + (t.gR || 500) * 4; }
+    if (t.flies) for (const f of t.flies) {
+      const tt = reduce.matches ? 0 : now, a = tt * f.sp + f.ph, R = f.R + Math.sin(tt * .0007 + f.ph) * 22;
+      f.g.position.set(Math.cos(a) * R, f.h + Math.sin(tt * .0011 + f.ph) * 26, Math.sin(a) * R);
+      f.g.rotation.y = f.sp > 0 ? -a : Math.PI - a;
+      const flap = reduce.matches ? .5 : Math.sin(tt * .032 + f.ph) * 1.05;
+      f.l.rotation.z = -flap; f.r.rotation.z = flap;
+    }
+    for (const gr of t.grow) {
+      const f = Math.min(1, Math.max(0, (now - gr.t0) / gr.ms)), e = 1 - (1 - f) ** 3;
+      if (gr.mesh.geometry && gr.mesh.geometry.index) gr.mesh.geometry.setDrawRange(0, Math.floor(gr.mesh.geometry.index.count * e / 6) * 6);
+      if (gr.scale) gr.mesh.scale.setScalar(Math.max(.001, gr.pop ? 1 + Math.sin(e * Math.PI) * .15 * (1 - e) : e) * (gr.base || 1));
+      if (f >= 1) gr.done = true;
+    }
+    t.grow = t.grow.filter(g => !g.done);
+    renderer.render(scene, camera);
+    // project name tags
+    const w = canvas.clientWidth, h = canvas.clientHeight, tags = $('#labels').children;
+    for (const id in t.nodes) {
+      const n = t.nodes[id]; if (n.pair) continue;
+      v.copy(n.anchor).project(camera); n.vis = v.z <= 1;
+      n.sx = (v.x + 1) / 2 * w; n.sy = (1 - v.y) / 2 * h; n.depth = camera.position.distanceTo(n.anchor);
+      n.s = Math.min(1.08, Math.max(.62, t.dist / n.depth * .95));
+    }
+    for (const tag of tags) {
+      const n = t.nodes[tag.dataset.id]; if (!n) continue;
+      const m = n.pair ? t.nodes[n.pair] : n;
+      if (!m || !m.vis) { tag.style.visibility = 'hidden'; continue; }
+      let x = m.sx; const s = m.s, pn = m.partner && t.nodes[m.partner];
+      if (pn && m.tag && pn.tag) {
+        const wa = m.tag._w || 160, wb = pn.tag._w || 160, total = (wa + 10 + wb) * s;
+        x = m.sx - total / 2 + (n.pair ? (wa + 10 + wb / 2) : wa / 2) * s;
+      }
+      tag.style.visibility = '';
+      tag.style.transform = `translate(${x.toFixed(1)}px,${m.sy.toFixed(1)}px) translate(-50%,-50%) scale(${s.toFixed(3)})`;
+      tag.style.zIndex = String(10000 - Math.round(m.depth));
+      if (!tag.classList.contains('new')) tag.style.opacity = tag.classList.contains('sel') || tag.classList.contains('hit') ? 1 : Math.min(1, Math.max(.5, 1.6 - m.depth / t.dist * .75)).toFixed(2);
+    }
+    if (hcId) placeCard();
+  }
+  requestAnimationFrame(frame);
+  return t;
+}
+
+// ---- textures, drawn once on canvases (light greys, so they tint the material colours)
+const TEX = {};
+function canvasTex(key, size, draw) {
+  if (key in TEX) return TEX[key];
+  let x = null; const c = document.createElement('canvas'); c.width = c.height = size;
+  try { x = c.getContext('2d'); if (x) draw(x, size, rnd(key)); } catch { x = null; }
+  if (!x) return TEX[key] = null;
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return TEX[key] = t;
+}
+function barkTex(along) {          // grooves that run along a branch (x) or up a trunk (y)
+  return canvasTex('bark' + along, 256, (x, n, r) => {
+    x.fillStyle = '#d9d1c8'; x.fillRect(0, 0, n, n);
+    for (let i = 0; i < 1400; i++) { x.fillStyle = `rgba(${r() < .5 ? '255,250,240' : '40,30,22'},${(r() * .12).toFixed(3)})`; x.fillRect(r() * n, r() * n, 2 + r() * 3, 2 + r() * 3); }
+    for (let i = 0; i < 46; i++) {
+      const p = r() * n, w = 1 + r() * 3.5, a = (.25 + r() * .45).toFixed(2);
+      x.strokeStyle = `rgba(38,28,20,${a})`; x.lineWidth = w; x.beginPath();
+      for (let k = 0; k <= n; k += 8) { const q = p + Math.sin(k * .05 + i) * 3 + (r() - .5) * 2; along === 'x' ? x.lineTo(k, q) : x.lineTo(q, k); }
+      x.stroke();
+    }
+  });
+}
+function leafTex() {               // overlapping little leaves
+  return canvasTex('leaves', 256, (x, n, r) => {
+    x.fillStyle = '#7f8c74'; x.fillRect(0, 0, n, n);
+    for (let i = 0; i < 1500; i++) {
+      const l = 150 + r() * 105, g = Math.min(255, l + 12);
+      x.fillStyle = `rgb(${Math.round(l * .92)},${Math.round(g)},${Math.round(l * .85)})`;
+      x.save(); x.translate(r() * n, r() * n); x.rotate(r() * Math.PI * 2); x.beginPath(); x.ellipse(0, 0, 3 + r() * 4, 1.6 + r() * 2, 0, 0, Math.PI * 2); x.fill(); x.restore();
+    }
+  });
+}
+function grassTex() {              // fine blades
+  return canvasTex('grass', 256, (x, n, r) => {
+    x.fillStyle = '#c9cdb9'; x.fillRect(0, 0, n, n);
+    for (let i = 0; i < 2600; i++) {
+      const l = 150 + r() * 100; x.strokeStyle = `rgba(${Math.round(l * .9)},${Math.round(l)},${Math.round(l * .78)},.9)`;
+      x.lineWidth = .8 + r(); const px = r() * n, py = r() * n; x.beginPath(); x.moveTo(px, py); x.lineTo(px + (r() - .5) * 4, py - 4 - r() * 7); x.stroke();
+    }
+  });
+}
+function stoneTex() {
+  return canvasTex('stone', 128, (x, n, r) => {
+    x.fillStyle = '#cfcbc3'; x.fillRect(0, 0, n, n);
+    for (let i = 0; i < 900; i++) { const l = Math.round(120 + r() * 135); x.fillStyle = `rgba(${l},${l},${l - 6},.5)`; x.fillRect(r() * n, r() * n, 1 + r() * 2.5, 1 + r() * 2.5); }
+  });
+}
+function fadeOut(mat, r0, r1) {   // make a material transparent with distance from the tree
+  mat.transparent = true; mat.depthWrite = false;
+  mat.onBeforeCompile = sh => {
+    sh.uniforms.fadeR = {value: new THREE.Vector2(r0, r1)};
+    sh.vertexShader = 'varying vec3 vFadeW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvFadeW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = 'uniform vec2 fadeR;\nvarying vec3 vFadeW;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a *= 1.0 - smoothstep(fadeR.x, fadeR.y, length(vFadeW.xz));');
+  };
+  mat.customProgramCacheKey = () => 'fade' + r0.toFixed(0) + '_' + r1.toFixed(0);
+}
+let BG = null;
+const blossomGeo = () => BG || (BG = (() => { const sh = new THREE.Shape(); for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI * 2, rr = i % 2 ? 1.6 : 4.2; i ? sh.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : sh.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); } return new THREE.ShapeGeometry(sh); })());
+let blossomMats = [];   // made on first 3D build, so the page still works if the 3D library never loads
+function butterflyTex() {
+  return canvasTex('wing', 64, (x, n) => {
+    x.clearRect(0, 0, n, n); x.fillStyle = '#fff';
+    x.beginPath(); x.moveTo(0, n * .5); x.bezierCurveTo(n * .2, n * .02, n * .95, n * .02, n * .92, n * .38); x.bezierCurveTo(n * .9, n * .55, n * .5, n * .52, 0, n * .5); x.fill();
+    x.beginPath(); x.moveTo(0, n * .5); x.bezierCurveTo(n * .3, n * .62, n * .72, n * .98, n * .55, n * .95); x.bezierCurveTo(n * .3, n * .92, n * .1, n * .7, 0, n * .5); x.fill();
+    x.fillStyle = 'rgba(40,25,15,.45)'; x.beginPath(); x.arc(n * .7, n * .28, n * .07, 0, 7); x.fill(); x.lineWidth = 3; x.strokeStyle = 'rgba(40,25,15,.35)'; x.stroke();
+  });
+}
+const texRep = (t, a, b) => { if (!t) return null; const c = t.clone(); c.needsUpdate = true; c.repeat.set(a, b); return c; };
+function leafBlob(s, seed) {     // a lumpy, smooth clump of leaves
+  const geo = new THREE.SphereGeometry(s, 18, 14), p = geo.attributes.position, v = new THREE.Vector3(), r = rnd(seed);
+  const a = r() * 6, b = r() * 6, c = r() * 6;
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i); const n = v.clone().normalize();
+    const k = 1 + .16 * Math.sin(n.x * 4.1 + a) * Math.cos(n.y * 3.7 + b) + .1 * Math.sin(n.z * 6.3 + c) + .06 * Math.sin((n.x + n.y + n.z) * 11);
+    v.multiplyScalar(k); v.y *= .82; p.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals(); return geo;
+}
+function taperTube(geo, curve, tub, rad, end) {   // narrow a tube from full width at its start to `end` at its tip
+  const pos = geo.attributes.position, c = new THREE.Vector3(), p = new THREE.Vector3();
+  for (let i = 0; i <= tub; i++) {
+    curve.getPointAt(i / tub, c); const k = 1 - (1 - end) * (i / tub);
+    for (let j = 0; j <= rad; j++) { const n = i * (rad + 1) + j; p.fromBufferAttribute(pos, n).sub(c).multiplyScalar(k).add(c); pos.setXYZ(n, p.x, p.y, p.z); }
+  }
+  pos.needsUpdate = true; geo.computeVertexNormals(); return geo;
+}
+function build3D() {
+  const t = T, g = t.group;
+  if (!blossomMats.length) blossomMats = ['#f6c6d4', '#fbf8f0', '#f3e2a0'].map(c => new THREE.MeshStandardMaterial({color: new THREE.Color(c), side: THREE.DoubleSide, roughness: .6}));
+  const keep = new Set(Object.values(TEX).filter(Boolean)), shared = new Set([BG, ...blossomMats]);
+  g.traverse(o => {
+    if (o.geometry && !shared.has(o.geometry)) o.geometry.dispose();
+    const m = o.material; if (!m || !m.dispose || shared.has(m)) return;
+    for (const k of ['map', 'bumpMap']) if (m[k] && !keep.has(m[k])) m[k].dispose();
+    m.dispose();
+  });
+  g.clear(); t.nodes = {}; t.grow = [];
+  const root = rootP(); if (!root) return;
+  const leaves = {}, cnt = p => leaves[p.id] = kids(p.id).reduce((a, k) => a + cnt(k), 0) || 1;
+  cnt(root);
+  let maxD = 0; const L = {};
+  (function lay(p, d, a0, a1) {
+    maxD = Math.max(maxD, d); L[p.id] = {d, a: (a0 + a1) / 2};
+    let a = a0; for (const c of kids(p.id)) { const sp = (a1 - a0) * leaves[c.id] / leaves[p.id]; lay(c, d + 1, a, a + sp); a += sp; }
+  })(root, 0, 0, Math.PI * 2);
+  const RX = Math.max(130, leaves[root.id] * 150 / (2 * Math.PI * Math.max(1, maxD))), SY = 135, TH = 190;
+  const P = id => { const {d, a} = L[id]; return new THREE.Vector3(Math.sin(a) * d * RX, TH + d * SY, Math.cos(a) * d * RX); };
+  const bt = texRep(barkTex('x'), 3, 1);
+  const bark = new THREE.MeshStandardMaterial({color: col('--bark'), roughness: 1, map: bt, bumpMap: bt, bumpScale: 2.2});
+  const tt = texRep(barkTex('y'), 2, 1.5);
+  const barkTrunk = new THREE.MeshStandardMaterial({color: col('--bark'), roughness: 1, map: tt, bumpMap: tt, bumpScale: 3});
+  const lt = texRep(leafTex(), 3, 2);
+  const leafMats = ['--fol1', '--fol2', '--fol3'].map(c => new THREE.MeshStandardMaterial({color: col(c).multiplyScalar(lt ? 1.35 : 1), roughness: .9, map: lt, bumpMap: lt, bumpScale: 2.5}));
+  const stoneMat = new THREE.MeshStandardMaterial({color: isDark() ? 0x55544f : 0x9a968b, roughness: .95, map: stoneTex(), bumpMap: stoneTex(), bumpScale: 1.5});
+  const sage = new THREE.MeshStandardMaterial({color: col('--sage'), roughness: .95});
+  t.hemi.groundColor = col('--ground'); t.hemi.intensity = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light' || document.documentElement.dataset.theme === 'dark' ? .7 : .95;
+  const now = performance.now(), wR = d => Math.max(3.2, 17 - d * 4.2);
+  const mesh = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
+  // ground
+  const gR = Math.max(420, RX * maxD + 300);
+  // a wide field with gently varied colour that fades into the sky
+  const gSize = gR * 12, gg = new THREE.PlaneGeometry(gSize, gSize, 120, 120); gg.rotateX(-Math.PI / 2);
+  const gc1 = col('--grass1'), gc2 = col('--grass2'), gc3 = col('--fieldfar'), tmp = new THREE.Color(), gp = gg.attributes.position, gcol = [];
+  for (let i = 0; i < gp.count; i++) {
+    const x = gp.getX(i), z = gp.getZ(i), d = Math.hypot(x, z) / (gSize / 2);
+    const n = .5 + .25 * Math.sin(x * .011 + Math.cos(z * .007) * 2) + .25 * Math.sin(z * .013 + Math.sin(x * .005) * 3);
+    tmp.copy(gc1).lerp(gc2, n * .7).lerp(gc3, Math.min(1, d * 1.4)); gcol.push(tmp.r, tmp.g, tmp.b);
+  }
+  gg.setAttribute('color', new THREE.Float32BufferAttribute(gcol, 3));
+  const gt = texRep(grassTex(), gSize / 70, gSize / 70);
+  const ground = new THREE.Mesh(gg, new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, map: gt, bumpMap: gt, bumpScale: 1.2}));
+  ground.receiveShadow = true; g.add(ground);
+  fadeOut(ground.material, gR * 1.05, gR * 2.6);     // the field melts into the sky instead of ending in an edge
+  const knoll = new THREE.Mesh(new THREE.SphereGeometry(gR * .55, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({color: col('--grass1').multiplyScalar(1.2), roughness: 1, map: gt}));
+  knoll.scale.y = .05; knoll.receiveShadow = true; g.add(knoll);
+  t.scene.fog = new THREE.Fog(col('--sky3'), 4000, 9000); t.gR = gR;
+  // trunk and roots
+  const w0 = wR(0) * 1.35;
+  const trunk = mesh(new THREE.CylinderGeometry(w0, w0 * 1.7, TH, 18, 6), barkTrunk); trunk.position.y = TH / 2;
+  for (let i = 0; i < 6; i++) {
+    const a = i / 6 * Math.PI * 2 + .3, r = rnd(root.id + 'root' + i);
+    const c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 22, 0), new THREE.Vector3(Math.sin(a) * 40, 4, Math.cos(a) * 40), new THREE.Vector3(Math.sin(a) * (80 + r() * 60), -4, Math.cos(a) * (80 + r() * 60)));
+    mesh(new THREE.TubeGeometry(c, 10, 7 - i % 2 * 2, 6), bark);
+  }
+  // a few stones and tufts so the ground is not empty
+  for (let i = 0; i < 9; i++) {
+    const r = rnd('stone' + i), a = r() * Math.PI * 2, d = 180 + r() * (gR - 230);
+    const m = mesh(leafBlob(5 + r() * 9, 'stone' + i), stoneMat);
+    m.position.set(Math.sin(a) * d, 3, Math.cos(a) * d); m.scale.y = .55; m.rotation.y = r() * 3;
+  }
+  for (const p of state.people) {
+    if (!L[p.id]) continue;
+    const C = P(p.id), d = L[p.id].d, isNew = p.id === fresh, r = rnd(p.id);
+    if (p.parent != null && L[p.parent]) {
+      const A = P(p.parent), w = wR(d - 1) * .82;
+      const curve = new THREE.CubicBezierCurve3(A, A.clone().add(new THREE.Vector3(0, SY * .5, 0)), C.clone().lerp(A, .25).setY(C.y - SY * .18), C);
+      const br = mesh(taperTube(new THREE.TubeGeometry(curve, 28, w * 1.25, 8), curve, 28, 8, .5), bark);
+      const knot = mesh(new THREE.SphereGeometry(w * 1.08, 10, 8), bark); knot.position.copy(C);
+      if (isNew) { br.geometry.setDrawRange(0, 0); t.grow.push({mesh: br, t0: now, ms: 1100}); knot.scale.setScalar(.001); t.grow.push({mesh: knot, t0: now + 900, ms: 300, scale: true}); }
+    }
+    // foliage crown (everyone above the trunk)
+    if (p.parent != null) {
+      const crown = new THREE.Group(); crown.position.copy(C); g.add(crown);
+      const n = 5 + Math.floor(r() * 3);
+      for (let i = 0; i < n; i++) {
+        const a = r() * Math.PI * 2, rr = 22 + r() * 34, s = 26 + r() * 22;
+        const m = new THREE.Mesh(leafBlob(s, p.id + i), p.died && i % 2 ? sage : leafMats[i % 3]);
+        m.castShadow = m.receiveShadow = true;
+        m.position.set(Math.sin(a) * rr, 30 + r() * 38 - (i === 0 ? 12 : 0), Math.cos(a) * rr); m.rotation.set(r() * 3, r() * 3, 0);
+        crown.add(m);
+        for (let k = 0; k < 3; k++) {             // blossoms sitting on the leaf clump's surface
+          const d = new THREE.Vector3(r() - .5, r() * .9 - .1, r() - .5).normalize();
+          const b = new THREE.Mesh(blossomGeo(), blossomMats[(i + k) % 3]); b.position.copy(m.position).addScaledVector(d, s * .93); b.lookAt(b.position.clone().add(d)); crown.add(b);
+        }
+      }
+      if (isNew) { crown.scale.setScalar(.001); t.grow.push({mesh: crown, t0: now + 800, ms: 650, scale: true}); }
+    }
+    t.nodes[p.id] = {pos: C, anchor: C.clone().add(new THREE.Vector3(0, p.parent == null ? -10 : 6, 0))};
+  }
+  // bushes around the tree, some in flower
+  const rb = rnd('bushes' + root.id);
+  for (let i = 0; i < 11; i++) {
+    const a = rb() * Math.PI * 2, d = 190 + rb() * gR * 1.15, bush = new THREE.Group(), sz = 16 + rb() * 18;
+    bush.position.set(Math.sin(a) * d, 0, Math.cos(a) * d); g.add(bush);
+    for (let k = 0; k < 4 + Math.floor(rb() * 3); k++) {
+      const s = sz * (.55 + rb() * .5), m = new THREE.Mesh(leafBlob(s, 'bush' + i + k), leafMats[k % 3]);
+      m.position.set((rb() - .5) * sz * 1.6, s * .55, (rb() - .5) * sz * 1.6); m.scale.y = .8; m.castShadow = m.receiveShadow = true; bush.add(m);
+      if (i % 3 === 0) for (let q = 0; q < 3; q++) {
+        const dd = new THREE.Vector3(rb() - .5, rb() * .8, rb() - .5).normalize();
+        const b = new THREE.Mesh(blossomGeo(), blossomMats[q]); b.position.copy(m.position).addScaledVector(dd, s * .9); b.lookAt(b.position.clone().add(dd)); bush.add(b);
+      }
+    }
+  }
+  // butterflies looping around the tree at different heights
+  t.flies = [];
+  const rf = rnd('flies'), wingTex = butterflyTex();
+  FLY.forEach((c, i) => {
+    const bf = new THREE.Group(), mat = new THREE.MeshStandardMaterial({color: new THREE.Color(c[0]), map: wingTex, alphaTest: .4, transparent: !wingTex, side: THREE.DoubleSide, roughness: .7});
+    const wg = new THREE.PlaneGeometry(16, 13); wg.rotateX(-Math.PI / 2); wg.translate(8, 0, 0);
+    const l = new THREE.Group(), rr = new THREE.Group(), wl = new THREE.Mesh(wg, mat), wr = new THREE.Mesh(wg, mat);
+    wl.scale.x = -1; l.add(wl); rr.add(wr);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(.7, .5, 9, 6), new THREE.MeshStandardMaterial({color: 0x2b2119})); body.rotation.x = Math.PI / 2;
+    bf.add(l, rr, body); bf.scale.setScalar(1.5); g.add(bf);
+    t.flies.push({g: bf, l, r: rr, R: 120 + rf() * (RX * Math.max(1, maxD) + 60), h: TH * .6 + rf() * (maxD * SY + 60), sp: (.00018 + rf() * .00022) * (i % 2 ? 1 : -1), ph: rf() * 6});
+  });
+  for (const p of state.people) {
+    const sp = p.spouse && t.nodes[p.spouse]; if (!sp) continue;
+    t.nodes[p.id] = {pos: sp.pos, anchor: sp.anchor, pair: p.spouse}; sp.partner = p.id;
+  }
+  // frame the camera when the tree changes size
+  const top = TH + maxD * SY + 110, span = RX * maxD + 140;
+  const av = t.avail || {w: stage.clientWidth, h: stage.clientHeight}, shrink = av.h / Math.max(1, stage.clientHeight);
+  const fov = t.camera.fov * Math.PI / 180, need = Math.max(top / 2 / Math.tan(fov / 2) / shrink, span / Math.tan(fov / 2) / Math.max(.6, av.w / Math.max(1, stage.clientHeight))) * 1.18;
+  t.fit = need; t.fitY = top * .46;
+  const sk = maxD + ':' + leaves[root.id];
+  if (sk !== t.sizeKey) { t.sizeKey = sk; t.g.dist = t.fit; t.g.target.set(0, t.fitY, 0); }
+  // name tags
+  const box = $('#labels'); box.innerHTML = '';
+  for (const p of state.people) {
+    const b = document.createElement('button'); b.className = 'tag'; b.dataset.id = p.id; b.type = 'button';
+    b.innerHTML = '<i></i><span><b></b><small></small></span>';
+    if (p.id === fresh && p.parent != null) { b.classList.add('new'); setTimeout(() => b.classList.remove('new'), reduce.matches ? 0 : 1450); }
+    box.append(b); if (t.nodes[p.id]) t.nodes[p.id].tag = b;
+  }
+}
+
+function render3D() {
+  const t = T;
+  const key = state.people.map(p => p.id + '>' + (p.parent ?? '') + '~' + (p.spouse || '') + (p.died ? '†' : '')).join(',') + '|' + document.documentElement.dataset.theme + (matchMedia('(prefers-color-scheme: dark)').matches ? 'd' : 'l');
+  if (key !== t.key || fresh) { t.key = key; build3D(); }
+  const q = $('#find').value.trim().toLowerCase();
+  $('#labels').classList.toggle('compact', avatarsOnly);
+  for (const b of $('#labels').children) {
+    const p = byId(b.dataset.id); if (!p) continue;
+    paintAvatar(b.querySelector('i'), p);
+    b.querySelector('b').textContent = p.name || 'Unnamed';
+    const sub = years(p);
+    b.querySelector('small').textContent = sub; b.querySelector('small').hidden = !sub;
+    b.setAttribute('aria-label', p.name || 'Unnamed');
+    b.classList.toggle('sel', p.id === sel); b.classList.toggle('gone', !!p.died);
+    b.classList.toggle('hit', !!q && nm(p).toLowerCase().includes(q));
+    b.classList.toggle('pt', !!p.spouse);
+  }
+  for (const b of $('#labels').children) b._w = b.offsetWidth || 160;
+}
+function focus3D(id) {
+  const n = T && T.nodes[id]; if (!n) return;
+  T.g.target.copy(n.pos).setY(n.pos.y + 20); T.g.dist = Math.min(T.g.dist, T.fit * .75); T.idle = performance.now();
+}
+
+$('#labels').addEventListener('click', e => { const b = e.target.closest('.tag'); if (b) select(b.dataset.id); });
+$('#recenter').addEventListener('click', () => { if (!T) return; T.g.target.set(0, T.fitY, 0); T.g.dist = T.fit; T.g.phi = 1.2; T.idle = performance.now(); });
+function setView(v, keep) {
+  mode3d = v === '3d' && !!T;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === '3d') === mode3d)));
+  if (keep) try { localStorage.setItem(LS + '-view', mode3d ? '3d' : 'flat'); } catch {}
+  if (typeof hcId !== 'undefined' && hcId) hideCard(true);
+  if (T) T.key = ''; render();
+}
+document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) setView(b.dataset.v, true); });
+try { avatarsOnly = localStorage.getItem(LS + '-avatars') === '1'; } catch {}
+$('#avBtn').setAttribute('aria-pressed', String(avatarsOnly));
+$('#avBtn').addEventListener('click', () => {
+  avatarsOnly = !avatarsOnly; $('#avBtn').setAttribute('aria-pressed', String(avatarsOnly));
+  try { localStorage.setItem(LS + '-avatars', avatarsOnly ? '1' : '0'); } catch {}
+  if (hcId) hideCard(true);
+  render();
+});
+let wantView = '3d';
+try { if (localStorage.getItem(LS + '-view') === 'flat') wantView = 'flat'; } catch {}
+try { T = init3D(); } catch (err) { T = null; }
+if (T) {
+  const rethem = () => { T.key = ''; render(); };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rethem);
+  new MutationObserver(rethem).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+} else {
+  const b3 = document.querySelector('.seg [data-v="3d"]'); b3.disabled = true; b3.title = "3D isn't available in this browser";
+}
+mode3d = wantView === '3d' && !!T;
+document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === '3d') === mode3d)));
+
+// ---------- the sign at the foot of the tree ----------
+// ---------- sky and hills ----------
+const isDark = () => { const t = document.documentElement.dataset.theme; return t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); };
+function drawScene() {
+  const sc = $('#scene'), m = sc.parentElement, w = m.clientWidth, h = m.clientHeight; if (!w || !h) return;
+  const r = rnd('sky'), dark = isDark(), f = n => n.toFixed(1), H0 = Math.round(h - Math.max(130, h * .22));
+  let o = `<defs>
+    <radialGradient id="sunG"><stop offset="0" stop-color="#fffdf2" stop-opacity=".95"/><stop offset=".08" stop-color="#fff7da" stop-opacity=".8"/><stop offset=".35" stop-color="#fff2c8" stop-opacity=".28"/><stop offset="1" stop-color="#fff2c8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hazeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky3)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--sky3)" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="fieldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fieldfar)"/><stop offset="1" style="stop-color:var(--fieldnear)"/></linearGradient>
+    <filter id="cloudF" x="-40%" y="-80%" width="180%" height="260%"><feTurbulence type="fractalNoise" baseFrequency=".009 .02" numOctaves="4" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="80" xChannelSelector="R" yChannelSelector="A"/><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="fieldTex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".6 .04" numOctaves="3" seed="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.8 1.05" result="a"/><feComposite in="a" in2="SourceGraphic" operator="in" result="t"/><feFlood flood-color="#0b1606" flood-opacity=".28"/><feComposite in2="t" operator="in" result="s"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="leafyS" filterUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="11" result="warp"/><feDisplacementMap in="SourceGraphic" in2="warp" scale="12" xChannelSelector="R" yChannelSelector="G" result="shape"/><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="3" result="fine"/><feColorMatrix in="fine" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.25" result="speck"/><feComposite in="speck" in2="shape" operator="in" result="specks"/><feFlood flood-color="#0c1408" flood-opacity=".22"/><feComposite in2="specks" operator="in" result="shade"/><feMerge><feMergeNode in="shape"/><feMergeNode in="shade"/></feMerge></filter>
+    ${[['#f6c6d4', 0], ['#fbf8f0', 1], ['#f3e2a0', 2]].map(([c, k]) => `<g id="sb${k}">${[0, 72, 144, 216, 288].map(a => `<circle cx="${(Math.cos(a * Math.PI / 180) * 2.2).toFixed(2)}" cy="${(Math.sin(a * Math.PI / 180) * 2.2).toFixed(2)}" r="2" fill="${c}"/>`).join('')}<circle r="1.2" fill="#e9b83c"/></g>`).join('')}
+  </defs>`;
+  if (dark) {
+    for (let i = 0; i < 140; i++) o += `<circle class="star${i % 9 ? '' : ' twinkle'}" cx="${f(r() * w)}" cy="${f(r() * H0 * .9)}" r="${f(.35 + r() * .8)}" opacity="${f(.35 + r() * .6)}" style="animation-delay:${f(-r() * 4)}s"/>`;
+    o += `<circle cx="${f(w * .8)}" cy="${f(h * .16)}" r="${f(Math.min(w, h) * .2)}" fill="url(#sunG)" opacity=".14"/><circle cx="${f(w * .8)}" cy="${f(h * .16)}" r="11" fill="#eeebdd" opacity=".9"/>`;
+  } else {
+    for (let i = 0; i < 90; i++) { const y = r() * H0 * .42, a = (1 - y / (H0 * .42)) * .75; o += `<circle class="star${i % 7 ? '' : ' twinkle'}" cx="${f(r() * w)}" cy="${f(y)}" r="${f(.4 + r() * .8)}" opacity="${f(a * (.4 + r() * .6))}" style="animation-delay:${f(-r() * 4)}s"/>`; }
+    o += `<circle cx="${f(w * .8)}" cy="${f(h * .14)}" r="${f(Math.max(w, h) * .38)}" fill="url(#sunG)"/>`;
+  }
+  for (let i = 0; i < 5; i++) {
+    const y = 60 + r() * H0 * .45, s = .7 + r() * .9, dur = 260 + r() * 200;
+    let e = ''; for (let k = 0; k < 6; k++) e += `<ellipse cx="${f((r() - .5) * 260)}" cy="${f((r() - .5) * 22)}" rx="${f(70 + r() * 130)}" ry="${f(14 + r() * 16)}"/>`;
+    o += `<g class="drift" style="animation-duration:${f(dur)}s;animation-delay:${f(-r() * dur)}s"><g class="cloud" filter="url(#cloudF)" transform="translate(0 ${f(y)}) scale(${f(s)})">${e}</g></g>`;
+  }
+  // distant tree line, haze above the horizon, then the field
+  let tl = `M0 ${H0}`;
+  for (let x = 0; x <= w + 8; x += 5) { const y = H0 - 6 - (Math.sin(x * .045) + Math.sin(x * .013 + 1) * 1.6 + Math.sin(x * .17) * .5 + 1.8) * 5 - r() * 4; tl += `L${x} ${f(y)}`; }
+  tl += `L${w} ${H0 + 2}L0 ${H0 + 2}Z`;
+  let blades = '';
+  for (let x = 0; x < w; x += 2.2) { const b = h - r() * 10, ht = 8 + r() * 16, lean = (r() - .5) * 6; blades += `M${f(x)} ${f(b + 4)}q${f(lean * .3)} ${f(-ht * .6)} ${f(lean)} ${f(-ht)}`; }
+  const bush = (cx, by, sz, flowers) => {
+    let a = '', b = '', c = '', fl = '';
+    for (let i = 0; i < 9; i++) a += `<circle cx="${f(cx + (r() - .5) * sz * 2)}" cy="${f(by - sz * .45 + (r() - .5) * sz * .5)}" r="${f(sz * (.32 + r() * .22))}"/>`;
+    for (let i = 0; i < 6; i++) b += `<circle cx="${f(cx - sz * .1 + (r() - .5) * sz * 1.6)}" cy="${f(by - sz * .7 + (r() - .5) * sz * .4)}" r="${f(sz * (.22 + r() * .16))}"/>`;
+    for (let i = 0; i < 4; i++) c += `<circle cx="${f(cx - sz * .3 + (r() - .5) * sz)}" cy="${f(by - sz * .95 + (r() - .5) * sz * .3)}" r="${f(sz * (.1 + r() * .1))}"/>`;
+    if (flowers) for (let i = 0; i < Math.round(sz / 6); i++) fl += `<use href="#sb${i % 3}" x="${f(cx + (r() - .5) * sz * 1.8)}" y="${f(by - sz * .6 + (r() - .5) * sz * .8)}"/>`;
+    return `<ellipse cx="${f(cx)}" cy="${f(by)}" rx="${f(sz * 1.2)}" ry="${f(sz * .18)}" fill="#000" opacity=".18" filter="url(#soft)"/><g filter="url(#leafyS)"><g fill="var(--fol1)">${a}</g><g fill="var(--fol2)">${b}</g><g fill="var(--fol3)">${c}</g></g>${fl}`;
+  };
+  let bushes = '';
+  for (let i = 0; i < 7; i++) bushes += bush(r() * w, H0 + 6 + r() * 10, 8 + r() * 8, false);
+  bushes += bush(w * .05, h - 4, Math.min(80, w * .07), true) + bush(w * .2, h + 6, Math.min(46, w * .045), true);
+  bushes += bush(w * .94, h - 2, Math.min(90, w * .075), true) + bush(w * .79, h + 4, Math.min(40, w * .04), false);
+  o += `<g class="hills"><path d="${tl}" fill="var(--treeline)" filter="url(#soft)"/><rect x="0" y="${H0 - 60}" width="${w}" height="62" fill="url(#hazeG)"/>
+    <rect x="0" y="${H0}" width="${w}" height="${h - H0}" fill="url(#fieldG)" filter="url(#fieldTex)"/>${bushes}
+    <path d="${blades}" fill="none" stroke="var(--grass3)" stroke-width="1" stroke-linecap="round" opacity=".55"/></g>`;
+  sc.setAttribute('viewBox', `0 0 ${w} ${h}`); sc.classList.toggle('night', dark); sc.innerHTML = o;
+}
+new ResizeObserver(() => drawScene()).observe($('.main'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawScene);
+new MutationObserver(drawScene).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+
+// ---------- butterflies (flat view; the 3D scene has its own) ----------
+const FLY = [['#e9963f', '#b9612a'], ['#f4efe2', '#cfc6b2'], ['#78aee6', '#3f78b8'], ['#f1cf55', '#c99f2e'], ['#e6a0bf', '#c06a92']];
+let flies = [];
+function makeFlyers() {
+  const sv = $('#flyers'), r = rnd('flutter'); let o = '';
+  flies = FLY.map((c, i) => ({ax: .18 + r() * .2, ay: .1 + r() * .12, w1: .00019 + r() * .00016, w2: .00031 + r() * .00022, p1: r() * 6, p2: r() * 6, cx: .25 + r() * .5, cy: .3 + r() * .35, s: .9 + r() * .5}));
+  for (const [i, c] of FLY.entries()) {
+    const wing = `<path d="M0 0C-5-11-17-12-15-3C-14 2-7 3 0 0Z" fill="${c[0]}"/><path d="M0 0C-4 5-11 10-8 12C-4 13-1 6 0 0Z" fill="${c[1]}"/><circle cx="-10" cy="-4" r="1.6" fill="#fff" opacity=".7"/>`;
+    o += `<g id="fly${i}"><g class="flap" style="animation-duration:${(.14 + i * .015).toFixed(3)}s">${wing}<g transform="scale(-1 1)">${wing}</g></g><ellipse rx="1.1" ry="5.5" fill="#2b2119"/></g>`;
+  }
+  sv.innerHTML = o;
+}
+function moveFlyers(now) {
+  const sv = $('#flyers'), off = !!(T && mode3d); sv.classList.toggle('off', off);
+  if (!off && !document.hidden) {
+    const w = sv.clientWidth, h = sv.clientHeight, t = reduce.matches ? 0 : now;
+    flies.forEach((f, i) => {
+      const x = w * (f.cx + f.ax * Math.sin(t * f.w1 + f.p1) + f.ax * .3 * Math.sin(t * f.w1 * 3.1 + f.p2));
+      const y = h * (f.cy + f.ay * Math.sin(t * f.w2 + f.p2) + .03 * Math.sin(t * .004 + f.p1));
+      const dx = Math.cos(t * f.w1 + f.p1) * f.w1 * 1e4, tilt = Math.max(-35, Math.min(35, dx * 9));
+      const g = document.getElementById('fly' + i); if (g) g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${f.s.toFixed(2)})`);
+    });
+  }
+  requestAnimationFrame(moveFlyers);
+}
+makeFlyers(); requestAnimationFrame(moveFlyers);
+
+function signBand() {   // how far down the two corner signs reach
+  const a = $('#bar'); return a ? a.offsetTop + a.offsetHeight + 14 : 0;
+}
+const menu = $('#menu'), menuBtn = $('#menuBtn');
+const setMenu = open => { menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); };
+menuBtn.addEventListener('click', () => setMenu(menu.hidden));
+document.addEventListener('pointerdown', e => { if (!menu.hidden && !e.target.closest('.opt')) setMenu(false); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+$('#recenter').addEventListener('click', () => setMenu(false));
+
+// ---------- person card (view only) ----------
+const hc = $('#hc'); let hcId = null, hcAnchor = null, hcPin = false, hcShowT = 0, hcHideT = 0, hcQuiet = false;
+const anchorFor = id => T && mode3d ? $(`#labels .tag[data-id="${CSS.escape(id)}"]`) : svg.querySelector(`.node[data-id="${CSS.escape(id)}"]`);
+function fillCard() {
+  const p = byId(hcId); if (!p) return hideCard(true);
+  const ps = parentsOf(p), pt = p.spouse ? byId(p.spouse) : partnerOf(p.id);
+  const rows = [];
+  if (!p.spouse && ps.length) rows.push(['Parents', ps]);
+  if (pt) rows.push([p.spouse ? 'Partner of' : 'Partner', [pt]]);
+  const sb = siblingsOf(p); if (sb.length) rows.push(['Siblings', sb]);
+  const ch = childrenOf(p); if (ch.length) rows.push(['Children', ch]);
+  hc.innerHTML = `<div class="hc-hd"><div class="hc-av"></div><div class="hc-id"><div class="hc-nm"></div><div class="hc-yr"></div><p class="hc-note"></p></div></div>
+    <dl></dl>`;
+  const av = hc.querySelector('.hc-av'); paintAvatar(av, p); av.classList.toggle('gone', !!p.died);
+  hc.querySelector('.hc-nm').textContent = nm(p);
+  hc.querySelector('.hc-yr').textContent = p.born || p.died ? (p.died ? `${p.born || '?'} – ${p.died}` : `Born ${p.born}`) : 'Years not added';
+  const dl = hc.querySelector('dl'); dl.hidden = !rows.some(([, v]) => v != null);
+  for (const [k, v] of rows) {
+    if (v == null) continue;
+    const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k;
+    if (typeof v === 'string') dd.textContent = v;
+    else {                                   // people as chips that jump to that person
+      dd.className = 'pchips';
+      for (const q of v) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'pchip' + (q.died ? ' gone' : ''); b.dataset.go = q.id;
+        b.setAttribute('aria-label', 'Go to ' + nm(q));
+        const t = document.createElement('span'); t.textContent = nm(q);
+        b.append(t); dd.append(b);
+      }
+    }
+    dl.append(dt, dd);
+  }
+  const note = hc.querySelector('.hc-note'); note.textContent = p.note || ''; note.hidden = !p.note;
+}
+function placeCard() {
+  if (!hcId) return;
+  if (!hcAnchor || !hcAnchor.isConnected) hcAnchor = anchorFor(hcId);
+  if (!hcAnchor) return;
+  const r = hcAnchor.getBoundingClientRect(), s = stage.getBoundingClientRect(), W = hc.offsetWidth, H = hc.offsetHeight;
+  const top0 = Math.max(8, signBand()), sw = stage.clientWidth, sh = stage.clientHeight, aT = r.top - s.top, aB = r.bottom - s.top, aL = r.left - s.left, aR = r.right - s.left;
+  hc.style.maxHeight = Math.max(200, sh - top0 - 8) + 'px';
+  let x = aL + r.width / 2 - W / 2, y;
+  if (aT - H - 12 >= top0) y = aT - H - 12;               // above
+  else if (aB + 12 + H <= sh - 8) y = aB + 12;                 // below
+  else {                                                       // beside, so the person stays visible
+    y = aT + r.height / 2 - H / 2;
+    x = aR + 12 + W <= sw - 8 ? aR + 12 : aL - W - 12 >= 8 ? aL - W - 12 : x;
+  }
+  x = Math.max(8, Math.min(sw - W - 8, x)); y = Math.max(top0, Math.min(sh - H - 8, y));
+  hc.style.transform = `translate(${Math.round(x + stage.scrollLeft)}px,${Math.round(y + stage.scrollTop)}px)`;
+}
+function showCard(id, anchor, now) {
+  clearTimeout(hcHideT); clearTimeout(hcShowT);
+  const go = () => {
+    if (!byId(id)) return;
+    hcId = id; hcAnchor = anchor; fillCard(); hc.hidden = false; placeCard();
+    requestAnimationFrame(() => { hc.classList.add('on'); placeCard(); });
+  };
+  now ? go() : hcShowT = setTimeout(go, 140);
+}
+function hideCard(force) {
+  clearTimeout(hcShowT); clearTimeout(hcHideT);
+  if (hcPin && !force) return;            // a pinned card stays put
+  const go = () => {
+    hc.classList.remove('on'); hcId = hcAnchor = null; hcPin = false; setTimeout(() => { if (!hcId) hc.hidden = true; }, 160);
+    if (sel) { sel = null; render(); }
+  };
+  force ? go() : hcHideT = setTimeout(go, 260);
+}
+const hoverTarget = e => e.target && e.target.closest && (e.target.closest('#labels .tag') || e.target.closest('#tree .node'));
+stage.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse' || hcPin) return; const a = hoverTarget(e); if (a) showCard(a.dataset.id, a); });
+stage.addEventListener('pointerout', e => { if (e.pointerType !== 'mouse' || hcPin) return; const a = hoverTarget(e); if (a && !(e.relatedTarget && (a.contains(e.relatedTarget) || hc.contains(e.relatedTarget)))) hideCard(); });
+stage.addEventListener('focusin', e => { if (hcPin || hcQuiet) return; const a = hoverTarget(e); if (a) showCard(a.dataset.id, a, true); });
+stage.addEventListener('focusout', e => { if (hcPin) return; const r = e.relatedTarget; if (!(r && (hc.contains(r) || hoverTarget({target: r})))) hideCard(); });
+hc.addEventListener('pointerenter', () => clearTimeout(hcHideT));
+hc.addEventListener('pointerleave', e => { if (!hcPin && !(e.relatedTarget && hcAnchor && hcAnchor.contains(e.relatedTarget))) hideCard(); });
+stage.addEventListener('scroll', () => { if (hcId) placeCard(); }, {passive: true});   // keep the card beside its person
+document.addEventListener('pointerdown', e => {             // clicking elsewhere closes a pinned card
+  if (!hcPin || hc.contains(e.target)) return;
+  if (hoverTarget(e)) return;                                // clicking a person switches the card to them instead
+  hideCard(true);
+}, true);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !hcId) return;
+  const id = hcId; hideCard(true); hcQuiet = true; anchorFor(id)?.focus(); hcQuiet = false;
+});
+hc.addEventListener('click', e => {          // names in the card jump to that person
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  const id = b.dataset.go; select(id);
+  if (!(T && mode3d)) { const g = svg.querySelector(`.node[data-id="${CSS.escape(id)}"]`); if (g) scrollTo(g); }
+});
+
+render();
+requestAnimationFrame(() => { const r = rootP(); if (r) { const g = svg.querySelector(`[data-id="${r.id}"]`); g && stage.scrollTo({left: (stage.scrollWidth - stage.clientWidth) / 2, top: stage.scrollHeight}); } });
+}
+</script></body></html>
