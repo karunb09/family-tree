@@ -1,7 +1,7 @@
 {
 "title": "Terala Family tree",
 "first":
-{"name": "Terala Venkatayya", "born": 1931, "died": 2010, "partner": {"name": "Mrs Venkatayya", "born": 1929, "died": 2005}, "children": [
+{"name": "Terala Venkatayya", "born": 1931, "died": 2010, "partner": {"name": "Yashoda", "born": 1929, "died": 2005}, "children": [
   {"name": "Swaradhyam Bourishetty", "partner": "Krishna Moorthy", "children": [
     {"name": "Siva Prasad", "partner": "Vara Laxmi"},
     {"name": "Madhavi", "partner": "Murali"},
