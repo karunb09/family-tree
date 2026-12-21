@@ -25,7 +25,11 @@
     {"name": "Vasu", "partner": "Vasantha"}
   ]},
   {"name": "Satya Eega", "partner": "Babu Eega", "children": [
-    {"name": "Sridhar", "partner": "Radhika"},
+    {"name": "Ega Sridhar", "born": "--07-10", "partner": {"name": "Radhika", "born": "--11-11"}, "married": "2001-11-17", "children": [
+      {"name": "Ega Pavithra", "born": "--06-17"},
+      {"name": "Ega Beulah", "born": "--08-10"},
+      {"name": "Ega Moses"}
+    ]},
     {"name": "Srinadh", "partner": "Keerthi"},
     {"name": "SriRam", "partner": "Chaitanya"}
   ]},
