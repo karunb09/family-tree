@@ -37,7 +37,9 @@
       {"name": "Ega Teja Praharshini", "born": "--12-07"},
       {"name": "Ega Prasaswini", "born": "--10-10"}
     ]},
-    {"name": "SriRam", "partner": "Chaitanya"}
+    {"name": "Ega Sriram", "born": "--02-02", "partner": {"name": "Ega Chaitanya Kumari", "born": "--05-13"}, "married": "2011-12-21", "children": [
+      {"name": "Ega Srikar Daniel", "born": "--08-06"}
+    ]}
   ]},
   {"name": "Swaroopa Vollam", "partner": "Goverdhan", "children": [
     {"name": "Jilla Madhuri", "born": "--08-06", "partner": {"name": "Jilla Vijay Kumar", "born": "--10-04"}, "married": "1999-11-20", "children": [
