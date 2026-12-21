@@ -1,0 +1,32 @@
+{
+"title": "Terala Family tree",
+"first":
+{"name": "Terala Venkatayya", "born": 1931, "died": 2010, "partner": {"name": "Mrs Venkatayya", "born": 1929, "died": 2005}, "children": [
+  {"name": "Swaradhyam Bourishetty", "partner": "Krishna Moorthy", "children": [
+    {"name": "Siva Prasad", "partner": "Vara Laxmi"},
+    {"name": "Madhavi", "partner": "Murali"},
+    {"name": "Manju", "partner": "Srinivas"},
+    {"name": "Ravi Kanth", "partner": "Pallavi"}
+  ]},
+  {"name": "Vanamala", "children": [
+    {"name": "Krishna", "partner": "Kalyani"},
+    {"name": "Latha", "partner": "Shiva"},
+    {"name": "Kumari", "partner": "Raghu"},
+    {"name": "Vasu", "partner": "Vasantha"}
+  ]},
+  {"name": "Satya Eega", "partner": "Babu Eega", "children": [
+    {"name": "Sridhar", "partner": "Radhika"},
+    {"name": "Srinadh", "partner": "Keerthi"},
+    {"name": "SriRam", "partner": "Chaitanya"}
+  ]},
+  {"name": "Swaroopa Vollam", "partner": "Goverdhan", "children": [
+    {"name": "Madhuri", "partner": "Vijay"},
+    {"name": "Harsha", "partner": "Ramya"}
+  ]},
+  {"name": "Geeta", "partner": "Sudhakar", "children": [
+    {"name": "Vamsi", "partner": "Suma"},
+    {"name": "Harika", "partner": "Praveen"},
+    {"name": "Chakri", "partner": "Valli"}
+  ]}
+]}
+}
