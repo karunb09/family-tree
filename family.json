@@ -21,7 +21,10 @@
       {"name": "Yada Daniel Saketh", "born": "--07-10"}
     ]},
     {"name": "Latha", "partner": "Shiva"},
-    {"name": "Kumari", "partner": "Raghu"},
+    {"name": "Allanki Vani", "born": "--06-13", "partner": {"name": "Allanki Raghunath", "born": "--01-07"}, "married": "1995-11-10", "children": [
+      {"name": "Rahul Allanki", "born": "--04-22"},
+      {"name": "Rohan Allanki", "born": "--01-25"}
+    ]},
     {"name": "Vasu", "partner": "Vasantha"}
   ]},
   {"name": "Satya Ega", "partner": "Babu Ega", "children": [
