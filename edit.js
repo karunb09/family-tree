@@ -14,7 +14,7 @@ let key = '', sha = '', published = '', undo = [], bar, say, bUndo, bPublish, bF
 function tidy(p) {                              // keep the file short: leave out anything empty
   const o = {name: p.name};
   for (const k of ['born', 'died']) if (p[k]) o[k] = p[k];
-  if (p.partner) { const q = tidy(p.partner); o.partner = Object.keys(q).length > 1 ? q : q.name; }
+  if (p.partner) { const q = tidy(p.partner); o.partner = Object.keys(q).length > 1 ? q : q.name; if (p.married) o.married = p.married; }
   if (p.children && p.children.length) o.children = p.children.map(tidy);
   return o;
 }
@@ -96,15 +96,47 @@ function dialog(build) {
 }
 function field(label, props, cls) { const i = el('input', {autocomplete: 'off', ...props}); return [el('label', {className: cls || ''}, label, i), i]; }
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function pickDate(v, label, what) {             // month, day and year; any part can be left out
+  const [, y = '', m = '', d = ''] = /^(\d{4}|-)(?:-(\d\d))?(?:-(\d\d))?$/.exec(String(v || '')) || [], num = {inputMode: 'numeric', autocomplete: 'off'};
+  const mo = el('select', {ariaLabel: `Month of ${what}`}, el('option', {value: '', textContent: 'Month'}), ...MONTHS.map((t, i) => el('option', {value: String(i + 1).padStart(2, '0'), textContent: t}))); mo.value = m;
+  const day = el('input', {...num, ariaLabel: `Day of ${what}`, placeholder: 'Day', maxLength: 2, value: d && String(+d)}), yr = el('input', {...num, ariaLabel: `Year of ${what}`, placeholder: 'Year', maxLength: 4, value: y === '-' ? '' : y});
+  return {
+    box: el('div', {role: 'group', ariaLabel: label}, el('span', {textContent: label}), el('div', {className: 'dob'}, mo, day, yr)), empty: () => !mo.value && !day.value.trim() && !yr.value.trim(),
+    read() {                                     // {value}, or {bad: what to fix}
+      const Y = yr.value.trim(), M = mo.value, D = day.value.trim();
+      if (Y && !/^\d{4}$/.test(Y)) return {bad: 'Enter years as four digits, such as 1950.'};
+      if (D && !M) return {bad: `Choose the month of ${what}, or clear the day.`};
+      if (M && !D && !Y) return {bad: `Add the day or the year of ${what}.`};
+      const real = new Date(Date.UTC(+Y || 2000, (+M || 1) - 1, +D || 1));
+      if (D && (!/^\d{1,2}$/.test(D) || real.getUTCDate() !== +D)) return {bad: `${MONTHS[M - 1]}${Y ? ' ' + Y : ''} has no day ${D}.`};
+      if (Y && real > new Date()) return {bad: `The date of ${what} is in the future.`};
+      return {value: !M ? (Y ? +Y : undefined) : [Y || '-', M, D && D.padStart(2, '0')].filter(Boolean).join('-')};
+    },
+  };
+}
+function dates(p) {                             // date of birth and year of death
+  const dob = pickDate(p.born, 'Date of birth', 'birth'), [died, end] = field('Year of death', {inputMode: 'numeric', maxLength: 4, value: p.died || ''});
+  return {
+    box: el('div', {className: 'wide when'}, dob.box, died), empty: () => dob.empty() && !end.value.trim(),
+    read() {
+      const b = dob.read(), E = end.value.trim(), y = /^\d{4}/.exec(String(b.value || '')); if (b.bad) return b;
+      if (E && !/^\d{4}$/.test(E)) return {bad: 'Enter years as four digits, such as 1950.'};
+      if (E && y && +E < +y[0]) return {bad: 'The year of death is before the year of birth.'};
+      return {born: b.value, died: E ? +E : undefined};
+    },
+  };
+}
+
 function panel(p, parent, adding) {             // adding: 'first', 'child' or 'parent' when p is new
   const isFirst = p === Tree.data.first || adding === 'first' || adding === 'parent', q = p.partner || {}, list = parent ? parent.children : null;
   dialog((f, d) => {
-    const year = {inputMode: 'numeric', maxLength: 4};
-    const [n, name] = field('Name', {value: p.name || ''}, 'wide'), [b, born] = field('Born', {...year, value: p.born || ''}), [x, died] = field('Died', {...year, value: p.died || ''});
-    const [n2, name2] = field('Name', {value: q.name || ''}, 'wide'), [b2, born2] = field('Born', {...year, value: q.born || ''}), [x2, died2] = field('Died', {...year, value: q.died || ''});
+    const [n, name] = field('Name', {value: p.name || ''}, 'wide'), life = dates(p);
+    const [n2, name2] = field('Name', {value: q.name || ''}, 'wide'), life2 = dates(q), wed = pickDate(p.married, 'Wedding date', 'wedding'); wed.box.className = 'wide';
     const [t, title] = field('Title of the tree', {value: Tree.data.title || ''}, 'wide'), oops = el('p', {className: 'oops', role: 'alert', hidden: true});
     const heading = adding === 'child' ? `Add a child of ${parent.name}` : adding === 'parent' ? `Add a parent of ${Tree.data.first.name}` : adding ? 'Add the first person' : p.name;
-    f.append(el('h2', {textContent: heading}), el('fieldset', {}, n, b, x), el('fieldset', {}, el('legend', {textContent: 'Partner'}), n2, b2, x2));
+    f.append(el('h2', {textContent: heading}), el('fieldset', {}, n, life.box), el('fieldset', {}, el('legend', {textContent: 'Partner'}), n2, life2.box, wed.box),
+      el('p', {className: 'note', textContent: 'Everyone who opens the website can see these dates. A day and month are enough for the birthday and anniversary reminders.'}));
     if (isFirst) f.append(el('fieldset', {}, t));
     f.append(oops);
     const act = (label, fn, props = {}) => el('button', {type: 'button', className: 'btn', textContent: label, onclick: fn, ...props});
@@ -112,11 +144,12 @@ function panel(p, parent, adding) {             // adding: 'first', 'child' or '
 
     const put = () => {                          // read the form into the tree; false if something needs fixing
       const bad = m => { oops.textContent = m; oops.hidden = false; return false; };
-      const y = i => i.value.trim() ? Number(i.value.trim()) : undefined, ok = i => !i.value.trim() || /^\d{4}$/.test(i.value.trim());
+      const a = life.read(), b = life2.read(), w = wed.read();
       if (!name.value.trim()) { name.focus(); return bad('Enter a name.'); }
-      if (![born, died, born2, died2].every(ok)) return bad('Enter years as four digits, such as 1950.');
-      if (!name2.value.trim() && (born2.value.trim() || died2.value.trim())) { name2.focus(); return bad("Enter the partner's name, or clear their years."); }
-      const next = {name: name.value.trim(), born: y(born), died: y(died), partner: name2.value.trim() ? {name: name2.value.trim(), born: y(born2), died: y(died2)} : undefined};
+      if (a.bad || b.bad) return bad(a.bad || `Partner: ${b.bad}`);
+      if (w.bad) return bad(w.bad);
+      if (!name2.value.trim() && !(life2.empty() && wed.empty())) { name2.focus(); return bad("Enter the partner's name, or clear their dates."); }
+      const next = {name: name.value.trim(), ...a, partner: name2.value.trim() ? {name: name2.value.trim(), ...b} : undefined, married: w.value};
       const changed = adding || JSON.stringify(tidy({...p, children: null})) !== JSON.stringify(tidy(next)) || isFirst && title.value.trim() !== (Tree.data.title || '');
       if (!changed) return 'same';
       remember(); Object.assign(p, next); p.children = p.children || [];

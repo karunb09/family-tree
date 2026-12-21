@@ -38,7 +38,7 @@ label,#found{display:block;font-size:15px;color:var(--soft)}
 #views{display:flex}
 #views .btn:first-child{border-radius:4px 0 0 4px}#views .btn:last-child{border-radius:0 4px 4px 0;margin-left:-1px}
 #views [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
-input{width:100%;height:44px;padding:0 12px;font-size:17px;color:var(--ink);background:var(--field);border:1px solid var(--edge);border-radius:4px}
+input,select{width:100%;height:44px;padding:0 12px;font-size:17px;color:var(--ink);background:var(--field);border:1px solid var(--edge);border-radius:4px}
 .btn{min-height:44px;padding:0 16px;background:var(--field);border:1px solid var(--edge);border-radius:4px;cursor:pointer}
 .btn:hover{border-color:var(--ink)}
 .btn.main{background:var(--ink);border-color:var(--ink);color:var(--ground);font-weight:700}
@@ -87,7 +87,7 @@ li li>ul{margin-left:-16px}
 #scene:focus-visible{outline-offset:-4px}
 #scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tags{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.tag{position:absolute;left:0;top:0;max-width:280px;padding:5px 11px 6px;color:var(--ink);background:var(--field);border:2px solid var(--c,var(--ink));border-radius:4px;font-size:15px;line-height:19px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s}
+.tag{position:absolute;left:0;top:0;max-width:330px;padding:5px 11px 6px;color:var(--ink);background:var(--field);border:2px solid var(--c,var(--ink));border-radius:4px;font-size:15px;line-height:19px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s}
 .tag.on{opacity:1;pointer-events:auto}
 .tag:hover{background:var(--ground)}
 .tag:not([style*="--c"]){background:var(--ink);color:var(--ground)}.tag:not([style*="--c"]) small{color:inherit;opacity:.8}
@@ -100,6 +100,18 @@ li li>ul{margin-left:-16px}
 .finding .p{opacity:.28}
 .finding .p.hit{opacity:1;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--c,currentColor)}
 
+/* the Today panel, and the line under the title on days that have something */
+#daynote{display:block;margin:6px 0 0;padding:4px 0;font-weight:700;text-align:left;background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--t3);text-underline-offset:5px}
+#day{position:fixed;z-index:5;top:0;right:0;bottom:0;width:340px;overflow:auto;padding:28px 24px;background:var(--field);border-left:2px solid var(--ink)}
+.side{padding-right:340px}
+.dayhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#day h2{margin:6px 0 0;font-size:24px;line-height:29px;font-weight:500}
+#day h3{margin:28px 0 4px;font-size:17px;line-height:23px;font-weight:400;color:var(--soft)}
+#daylist p{margin:20px 0 0}
+#day li button{display:block;width:100%;min-height:44px;padding:9px 0;text-align:left;background:none;border:0;border-bottom:1px solid var(--edge);cursor:pointer}
+#day li strong{display:block;overflow-wrap:anywhere}#day li button:hover strong{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.side{padding-right:0}#day{width:100%;border:0}}
+
 /* editing */
 #bar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 40px;background:var(--field);border-top:2px solid var(--ink)}
 #say{flex:1 1 220px}
@@ -110,6 +122,9 @@ dialog p{margin:0 0 12px}
 fieldset{margin:0 0 20px;padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 fieldset .wide{grid-column:1/-1}
 legend{padding:0 0 8px;font-weight:700}
+.when{display:flex;flex-wrap:wrap;gap:12px}.when>div{flex:1 1 250px}.when>label{flex:0 0 112px}fieldset span{font-size:15px;color:var(--soft)}
+.dob{display:grid;grid-template-columns:1fr 56px 68px;gap:6px}.dob input,.dob select{padding:0 8px}
+.note{font-size:15px;line-height:20px;color:var(--soft)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .row+.row{margin-top:20px;padding-top:20px;border-top:1px solid var(--edge)}
 .oops{color:var(--bad)}
@@ -117,18 +132,19 @@ legend{padding:0 0 8px;font-weight:700}
 a{color:inherit}
 @media (max-width:700px){
   header{padding:18px 16px 0}main{padding:24px 20px 48px}#bar{padding:10px 16px}
-  #tools{width:100%}#search{flex:1;width:auto}
+  #tools{width:100%}#search{flex:1 1 100%}#search label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#found{right:12px;top:11px}
   .tag{font-size:14px;line-height:17px;padding:4px 8px 5px}
 }
-@media print{:root{--ground:#fff}.three{display:block;height:auto}.three main{display:block}#scene,#tools,#bar{display:none!important}*,::before,::after{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{:root{--ground:#fff}.three{display:block;height:auto}.three main{display:block}#scene,#tools,#bar,#day{display:none!important}.side{padding:0}*,::before,::after{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <header>
-  <div><h1 id="title"></h1><p id="count"></p></div>
+  <div><h1 id="title"></h1><p id="count"></p><button type="button" id="daynote" hidden></button></div>
   <div id="tools">
-    <form id="search" role="search"><label for="find">Find a person</label><span id="found" role="status"></span><input id="find" type="search" autocomplete="off" enterkeyhint="search"></form>
+    <form id="search" role="search"><label for="find">Find a person</label><span id="found" role="status"></span><input id="find" type="search" autocomplete="off" enterkeyhint="search" placeholder="Name to look for"></form>
     <div id="views" role="group" aria-label="View"><button type="button" class="btn" id="v3d" aria-pressed="false">3D</button><button type="button" class="btn" id="vchart" aria-pressed="true">Chart</button></div>
+    <button type="button" class="btn" id="daybtn" aria-expanded="false" aria-controls="day">Today</button>
     <button type="button" class="btn" id="edit">Edit</button>
   </div>
 </header>
@@ -138,6 +154,10 @@ a{color:inherit}
   <ul id="branches"></ul>
 </main>
 <div id="scene" hidden tabindex="0" role="group" aria-label="3D family tree. Use the arrow keys to turn it."><p id="hint">Drag to turn, scroll or pinch to zoom, tap a name to go to that branch.</p></div>
+<aside id="day" hidden aria-label="Birthdays and anniversaries">
+  <div class="dayhead"><h2 id="daydate"></h2><button type="button" class="btn" id="dayclose">Close</button></div>
+  <div id="daylist"></div>
+</aside>
 <noscript>Turn on JavaScript to see the family tree.</noscript>
 </body>
 </html>

@@ -10,9 +10,15 @@ window.Tree = {
 };
 let scene = null, view = 'chart';
 
+// A date of birth can be partial: "1947", "1947-03", "1947-03-14", or "--03-14" when the year is not known.
+function birth(v) {
+  const m = /^(\d{4}|-)(?:-(\d\d))?(?:-(\d\d))?$/.exec(String(v || '')); if (!m) return String(v || '');
+  const [, y, mo, d] = m, year = y !== '-'; if (!mo) return year ? y : '';
+  return new Date(Date.UTC(year ? +y : 2000, mo - 1, d || 1)).toLocaleDateString(undefined, {timeZone: 'UTC', month: 'short', ...d && {day: 'numeric'}, ...year && {year: 'numeric'}});
+}
 function person(p, own) {
   const e = make('span', own ? 'p own' : 'p', p.name || 'No name');
-  const years = p.died ? `${p.born || '?'}–${p.died}` : p.born ? `born ${p.born}` : '';
+  const b = birth(p.born), years = p.died ? `${b || '?'}${/ /.test(b) ? ' – ' : '–'}${p.died}` : b ? `born ${b}` : '';
   if (years) e.append(' ', make('small', '', years));
   return e;
 }
@@ -45,7 +51,7 @@ function draw() {
   if (view === '3d') scene.update(first, (p, parent) => couple(p, parent, true));
   const n = everyone(first).flatMap(names).length, g = first ? deep(first) : 0;
   $('count').textContent = n ? `${n} ${n === 1 ? 'person' : 'people'} across ${g} ${g === 1 ? 'generation' : 'generations'}` : 'No one here yet';
-  threads(); find();
+  threads(); find(); today();
 }
 
 // One coloured thread runs from the first couple to each of their children.
@@ -73,6 +79,51 @@ function find() {
   if (scene) scene.find(q ? hits : null);
   $('found').textContent = !q ? '' : n === 0 ? 'No one by that name' : n === 1 ? '1 person' : `${n} people`;
 }
+// ---------- the Today panel: birthdays and wedding anniversaries ----------
+function occasions() {
+  const now = new Date(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), list = [];
+  const note = (kind, who, p, date, gone) => {
+    const m = /^(\d{4}|-)-(\d\d)-(\d\d)$/.exec(String(date || '')); if (!m) return;
+    const on = y => { const leap = new Date(y, 1, 29).getMonth() === 1; return new Date(y, m[2] - 1, m[2] === '02' && m[3] === '29' && !leap ? 28 : +m[3]); };
+    let when = on(day0.getFullYear()); if (when < day0) when = on(day0.getFullYear() + 1);
+    list.push({kind, who, p, gone, when, away: Math.round((when - day0) / 864e5), from: m[1] === '-' ? 0 : +m[1], years: m[1] === '-' ? 0 : when.getFullYear() - m[1]});
+  };
+  for (const p of everyone(Tree.data.first)) {
+    const q = typeof p.partner === 'string' ? {name: p.partner} : p.partner;
+    note('birthday', p.name, p, p.born, p.died); if (!q) continue;
+    note('birthday', q.name, p, q.born, q.died); note('anniversary', `${p.name} and ${q.name}`, p, p.married, p.died || q.died);
+  }
+  return list.sort((a, b) => a.away - b.away);
+}
+function today() {
+  const all = occasions(), now = all.filter(o => !o.away), glad = now.filter(o => !o.gone), next = all.filter(o => o.away && !o.gone).slice(0, 5), out = [];
+  $('daybtn').textContent = glad.length ? `Today (${glad.length})` : 'Today'; $('daybtn').classList.toggle('main', glad.length > 0);
+  const line = o => o.kind === 'birthday' ? o.years ? `${o.who} turns ${o.years} today` : `It's ${o.who}'s birthday today` : o.years ? `${o.who} have been married ${o.years} ${o.years === 1 ? 'year' : 'years'} today` : `It's ${o.who}'s anniversary today`;
+  $('daynote').hidden = !glad.length; $('daynote').textContent = glad.length ? line(glad[0]) + (glad.length > 1 ? `, and ${glad.length - 1} more` : '') : '';
+  const rows = (title, list, say) => {
+    if (!list.length) return; const ul = make('ul');
+    ul.append(...list.map(o => { const b = make('button', '', ''), li = make('li'); b.type = 'button'; b.append(make('strong', '', o.who), make('span', '', say(o)));
+      b.addEventListener('click', () => { if (innerWidth <= 900) side(false); Tree.focus(o.p); }); li.append(b); return li; }));
+    out.push(make('h3', '', title), ul);
+  };
+  const date = o => o.when.toLocaleDateString(undefined, {weekday: 'short', month: 'short', day: 'numeric'}), soon = o => o.away === 1 ? 'Tomorrow' : date(o);
+  rows('Birthdays', glad.filter(o => o.kind === 'birthday'), o => o.years ? `Turns ${o.years} today` : 'Birthday today');
+  rows('Anniversaries', glad.filter(o => o.kind === 'anniversary'), o => o.years ? `Married ${o.years} ${o.years === 1 ? 'year' : 'years'} today` : o.from ? 'Married today' : 'Anniversary today');
+  rows('Remembering', now.filter(o => o.gone), o => (o.kind === 'birthday' ? 'Born' : 'Married') + (o.from ? ` on this day in ${o.from}` : ' on this day'));
+  if (!now.length) out.push(make('p', '', all.length ? 'No birthdays or anniversaries today.' : 'No birthdays or anniversaries have been added yet. Choose Edit, pick a couple, and add their dates.'));
+  rows('Coming up', next, o => `${soon(o)}, ${o.kind === 'birthday' ? o.years ? `turns ${o.years}` : 'birthday' : o.years ? `married ${o.years} ${o.years === 1 ? 'year' : 'years'}` : 'anniversary'}`);
+  $('daydate').textContent = new Date().toLocaleDateString(undefined, {weekday: 'long', month: 'long', day: 'numeric'}); $('daylist').replaceChildren(...out);
+}
+function side(open) {
+  $('day').hidden = !open; document.body.classList.toggle('side', open); $('daybtn').setAttribute('aria-expanded', open);
+  history.replaceState(null, '', open ? '#today' : location.pathname); (open ? $('dayclose') : $('daybtn')).focus({preventScroll: true});
+}
+$('daybtn').addEventListener('click', () => side($('day').hidden));
+$('daynote').addEventListener('click', () => side(true));
+$('dayclose').addEventListener('click', () => side(false));
+$('day').addEventListener('keydown', e => { if (e.key === 'Escape') side(false); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Tree.data) today(); });     // a page left open overnight catches up
+
 $('find').addEventListener('input', find);
 $('search').addEventListener('submit', e => {
   e.preventDefault(); const h = document.querySelector('main .hit'); if (h && view === '3d') return Tree.focus(h.parentNode.person); if (h) { $('find').blur(); h.scrollIntoView({block: 'center'}); }
@@ -98,5 +149,5 @@ $('edit').addEventListener('click', async () => {
 
 fetch('family.json', {cache: 'no-cache'})
   .then(r => { if (!r.ok) throw new Error(`family.json could not be loaded (${r.status}).`); return r.json(); })
-  .then(async d => { Tree.data = d; let v = '3d'; try { v = localStorage.getItem('family-tree-view') || v; } catch {} await setView(v); })
+  .then(async d => { Tree.data = d; let v = '3d'; try { v = localStorage.getItem('family-tree-view') || v; } catch {} await setView(v); if (location.hash === '#today') side(true); })
   .catch(e => { $('title').textContent = "The family tree didn't load"; $('count').textContent = e instanceof SyntaxError ? 'There is a typo in family.json: ' + e.message : 'Check your connection and reload the page.'; });
