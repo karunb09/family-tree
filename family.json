@@ -17,12 +17,12 @@
         {"name": "Aitha Jason Rohan", "born": "--09-18"}
       ]}
     ]},
-    {"name": "Manju", "born": "--12-04", "partner": {"name": "Srinivas", "born": "--02-16"}, "married": "1987-06-10", "children": [
-      {"name": "Satya Prakash", "born": "--08-22", "partner": {"name": "Ramya", "born": "--01-23"}, "married": "2019-11-15", "children": [
-        {"name": "Sakshi Samaira", "born": "--05-24"},
-        {"name": "Swecha Samaira", "born": "--04-08"}
+    {"name": "Manchana Manju", "born": "--12-04", "partner": {"name": "Manchana Srinivas", "born": "--02-16"}, "married": "1987-06-10", "children": [
+      {"name": "Manchana Satya Prakash", "born": "--08-22", "partner": {"name": "Manchana Ramya", "born": "--01-23"}, "married": "2019-11-15", "children": [
+        {"name": "Manchana Sakshi Samaira", "born": "--05-24"},
+        {"name": "Manchana Swecha Samaira", "born": "--04-08"}
       ]},
-      {"name": "Surya Prakash", "born": "--10-21"}
+      {"name": "Manchana Surya Prakash", "born": "--10-21"}
     ]},
     {"name": "Bavirishetty RaviKanth", "born": "--07-11", "partner": {"name": "Bavirishetty Pallavi", "born": "--12-05"}, "married": "1999-02-18", "children": [
       {"name": "Bavirishetty Pramodh", "born": "--01-27"},
@@ -38,9 +38,9 @@
       {"name": "Yada Sathvik", "born": "--11-20"},
       {"name": "Yada Daniel Saketh", "born": "--07-10"}
     ]},
-    {"name": "Latha", "born": "--03-18", "partner": {"name": "Shiva", "born": "--04-19"}, "married": "1999-06-30", "children": [
-      {"name": "Vishnu", "born": "--07-01"},
-      {"name": "Akshay", "born": "--12-14"}
+    {"name": "Bollam Latha", "born": "--03-18", "partner": {"name": "Bollam Shiva", "born": "--04-19"}, "married": "1999-06-30", "children": [
+      {"name": "Bollam Vishnu", "born": "--07-01"},
+      {"name": "Bollam Akshay", "born": "--12-14"}
     ]},
     {"name": "Allanki Vani", "born": "--06-13", "partner": {"name": "Allanki Raghunath", "born": "--01-07"}, "married": "1995-11-10", "children": [
       {"name": "Rahul Allanki", "born": "--04-22"},
