@@ -9,7 +9,10 @@
     {"name": "Ravi Kanth", "partner": "Pallavi"}
   ]},
   {"name": "Vanamala", "children": [
-    {"name": "Krishna", "partner": "Kalyani"},
+    {"name": "Yada Krishna", "born": "--07-25", "partner": {"name": "Yada Kalyani", "born": "--07-18"}, "married": "2003-11-12", "children": [
+      {"name": "Yada Sathvik", "born": "--11-20"},
+      {"name": "Yada Daniel Saketh", "born": "--07-10"}
+    ]},
     {"name": "Latha", "partner": "Shiva"},
     {"name": "Kumari", "partner": "Raghu"},
     {"name": "Vasu", "partner": "Vasantha"}
