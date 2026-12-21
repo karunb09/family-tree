@@ -2,7 +2,7 @@
 "title": "Therala Family tree",
 "first":
 {"name": "Therala Venkataiah", "born": "1924-10-27", "died": 2008, "partner": {"name": "Dodda Yashoda", "born": 1929, "died": 1988}, "children": [
-  {"name": "Swaradhyam Bourishetty", "born": "--09-08", "partner": "Krishna Moorthy", "married": "1961-03-05", "children": [
+  {"name": "Swarajyam Bourishetty", "born": "--09-08", "partner": "Krishna Murthy", "married": "1961-03-05", "children": [
     {"name": "Bourishetty Siva Prasad", "born": "--11-21", "partner": {"name": "Vara Laxmi", "born": "--01-09"}, "married": "1995-06-03", "children": [
       {"name": "Bourishetty Karun", "born": "--10-19"},
       {"name": "Bourishetty Varun", "born": "--09-29"}
@@ -66,10 +66,17 @@
     ]},
     {"name": "Volam Harsha Vardhan", "born": "--01-20", "partner": {"name": "Volam Ramya", "born": "--10-01"}, "married": "2016-11-19"}
   ]},
-  {"name": "Geeta", "partner": "Sudhakar", "children": [
-    {"name": "Vamsi", "partner": "Suma"},
-    {"name": "Harika", "partner": "Praveen"},
-    {"name": "Chakri", "partner": "Valli"}
+  {"name": "Geetha", "born": "--08-06", "partner": {"name": "Sudhakar", "born": "--08-19"}, "married": "1981-02-22", "children": [
+    {"name": "Vamshi", "born": "--07-29", "partner": {"name": "Suma Latha", "born": "--12-14"}, "children": [
+      {"name": "Ananya", "born": "--11-14"},
+      {"name": "Sahasra", "born": "--12-14"}
+    ]},
+    {"name": "Harika", "born": "--10-06", "partner": {"name": "Praveen", "born": "--08-22"}, "married": "2009-03-05", "children": [
+      {"name": "Vyshnavi", "born": "--06-15"}
+    ]},
+    {"name": "Sai Krishna", "born": "--03-20", "partner": {"name": "Sri Valli", "born": "--10-28"}, "married": "2019-12-04", "children": [
+      {"name": "Shreyansh", "born": "--05-09"}
+    ]}
   ]},
   {"name": "Veeranna", "born": 1972, "died": 2020}
 ]}
