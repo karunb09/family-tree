@@ -9,6 +9,10 @@
     {"name": "Ravi Kanth", "partner": "Pallavi"}
   ]},
   {"name": "Vanamala", "children": [
+    {"name": "Yada Nagesh", "born": "--09-18", "partner": {"name": "Yada Madhavi", "born": "--11-07"}, "married": "1995-11-11", "children": [
+      {"name": "Yada Anvitha", "born": "--01-09"},
+      {"name": "Yada Abhinav", "born": "--03-19"}
+    ]},
     {"name": "Yada Krishna", "born": "--07-25", "partner": {"name": "Yada Kalyani", "born": "--07-18"}, "married": "2003-11-12", "children": [
       {"name": "Yada Sathvik", "born": "--11-20"},
       {"name": "Yada Daniel Saketh", "born": "--07-10"}
