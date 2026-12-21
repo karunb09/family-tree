@@ -33,11 +33,17 @@
       {"name": "Ega Beulah", "born": "--08-10"},
       {"name": "Ega Moses", "born": "--06-17"}
     ]},
-    {"name": "Srinadh", "partner": "Keerthi"},
+    {"name": "Ega Srinath", "born": "--04-21", "partner": {"name": "Ega Keerthi", "born": "--11-10"}, "married": "2009-12-04", "children": [
+      {"name": "Ega Teja Praharshini", "born": "--12-07"},
+      {"name": "Ega Prasaswini", "born": "--10-10"}
+    ]},
     {"name": "SriRam", "partner": "Chaitanya"}
   ]},
   {"name": "Swaroopa Vollam", "partner": "Goverdhan", "children": [
-    {"name": "Madhuri", "partner": "Vijay"},
+    {"name": "Jilla Madhuri", "born": "--08-06", "partner": {"name": "Jilla Vijay Kumar", "born": "--10-04"}, "married": "1999-11-20", "children": [
+      {"name": "Jilla Nikhitha", "born": "--07-30"},
+      {"name": "Jilla Chandana", "born": "--07-04"}
+    ]},
     {"name": "Harsha", "partner": "Ramya"}
   ]},
   {"name": "Geeta", "partner": "Sudhakar", "children": [
