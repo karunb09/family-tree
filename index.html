@@ -9,8 +9,8 @@
 <meta name="color-scheme" content="light dark">
 <title>Family tree</title>
 <link rel="icon" href="data:,">
-<link rel="modulepreload" href="tree3d.js?v=c7475f22">
-<script src="tree.js?v=c7475f22" defer></script>
+<link rel="modulepreload" href="tree3d.js?v=8a5434a4">
+<script src="tree.js?v=8a5434a4" defer></script>
 <style>
 :root{
   --ground:#f1f5f6;--ink:#14282e;--soft:#51666d;--field:#fff;--edge:#8a9ca2;--bad:#b32443;
@@ -95,6 +95,8 @@ li li>ul{margin-left:-16px}
 .tag:not([style*="--c"]){background:var(--ink);color:var(--ground)}.tag:not([style*="--c"]) small{color:inherit;opacity:.8}
 .tag .p{overflow:hidden;text-overflow:ellipsis;text-decoration:none!important;opacity:1!important}
 .tag .p small{font-size:13px}
+.tags svg{position:absolute;inset:0;width:100%;height:100%}.tags path{stroke-width:2}
+.brief .tag[style*="--c"] .p:not(.own){display:none}
 #hint{position:absolute;z-index:1;left:0;right:0;bottom:14px;margin:0;padding:0 20px;text-align:center;font-size:15px;color:var(--soft);pointer-events:none;transition:opacity .4s}
 #hint.off{opacity:0}
 

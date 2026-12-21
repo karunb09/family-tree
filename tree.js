@@ -122,7 +122,7 @@ function today() {
   const all = occasions(), now = all.filter(o => !o.away), glad = now.filter(o => !o.gone), next = all.filter(o => o.away && !o.gone).slice(0, 5), out = [];
   $('daybtn').textContent = glad.length ? `Today (${glad.length})` : 'Today'; $('daybtn').classList.toggle('main', glad.length > 0);
   const line = o => o.kind === 'birthday' ? o.years ? `${o.who} turns ${o.years} today` : `It's ${o.who}'s birthday today` : o.years ? `${o.who} have been married ${o.years} ${o.years === 1 ? 'year' : 'years'} today` : `It's ${o.who}'s anniversary today`;
-  $('daynote').hidden = !glad.length; $('daynote').textContent = glad.length ? line(glad[0]) + (glad.length > 1 ? `, and ${glad.length - 1} more` : '') : '';
+  $('daynote').hidden = !glad.length || !!branch; $('daynote').textContent = glad.length ? line(glad[0]) + (glad.length > 1 ? `, and ${glad.length - 1} more` : '') : '';
   const rows = (title, list, say) => {
     if (!list.length) return; const ul = make('ul');
     ul.append(...list.map(o => { const b = make('button', '', ''), li = make('li'); b.type = 'button'; b.append(make('strong', '', o.who), make('span', '', say(o)));
