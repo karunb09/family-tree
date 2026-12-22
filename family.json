@@ -1,7 +1,7 @@
 {
 "title": "Therala Family tree",
 "first":
-{"name": "Therala Venkataiah", "born": "1924-10-27", "died": 2008, "partner": {"name": "Dodda Yashoda", "born": 1929, "died": 1988}, "children": [
+{"name": "Therala Venkataiah", "born": "1924-10-27", "died": 2007, "partner": {"name": "Dodda Yashoda", "born": 1929, "died": 1988}, "children": [
   {"name": "Bourishetty Swarajyam", "born": "--09-08", "partner": {"name": "Bourishetty Krishna Murthy", "born": "1942-07-01", "died": 2000}, "married": "1961-03-05", "children": [
     {"name": "Bourishetty Siva Prasad", "born": "--11-21", "partner": {"name": "Bourishetty Vara Laxmi", "born": "--01-09"}, "married": "1995-06-03", "children": [
       {"name": "Bourishetty Karun", "born": "--10-19"},
@@ -34,17 +34,17 @@
       {"name": "Yada Anvitha", "born": "--01-09"},
       {"name": "Yada Abhinav", "born": "--03-19"}
     ]},
-    {"name": "Yada Krishna", "born": "--07-25", "partner": {"name": "Yada Kalyani", "born": "--07-18"}, "married": "2003-11-12", "children": [
-      {"name": "Yada Sathvik", "born": "--11-20"},
-      {"name": "Yada Daniel Saketh", "born": "--07-10"}
+    {"name": "Allanki Vani", "born": "--06-13", "partner": {"name": "Allanki Raghunath", "born": "--01-07"}, "married": "1995-11-10", "children": [
+      {"name": "Allanki Rahul", "born": "--04-22"},
+      {"name": "Allanki Rohan", "born": "--01-25"}
     ]},
     {"name": "Bollam Latha", "born": "--03-18", "partner": {"name": "Bollam Shiva", "born": "--04-19"}, "married": "1999-06-30", "children": [
       {"name": "Bollam Vishnu", "born": "--07-01"},
       {"name": "Bollam Akshay", "born": "--12-14"}
     ]},
-    {"name": "Allanki Vani", "born": "--06-13", "partner": {"name": "Allanki Raghunath", "born": "--01-07"}, "married": "1995-11-10", "children": [
-      {"name": "Allanki Rahul", "born": "--04-22"},
-      {"name": "Allanki Rohan", "born": "--01-25"}
+    {"name": "Yada Krishna", "born": "--07-25", "partner": {"name": "Yada Kalyani", "born": "--07-18"}, "married": "2003-11-12", "children": [
+      {"name": "Yada Sathvik", "born": "--11-20"},
+      {"name": "Yada Daniel Saketh", "born": "--07-10"}
     ]},
     {"name": "Yada Vasu", "born": "--04-27", "partner": {"name": "Yada Vasantha", "born": "--06-07"}, "married": "2007-11-15", "children": [
       {"name": "Yada Havilah", "born": "--10-29"}
